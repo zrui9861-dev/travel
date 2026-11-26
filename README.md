@@ -3,8 +3,8 @@
 An immersive, single-page travel atlas — and a globe you fill in yourself.
 
 Open it and you land inside a rotating portal window showing the country's map. Scroll
-down and the places inside it slide up. Open the globe and every one of **1,148 places
-across 207 countries** is pinned on a sphere you can spin, zoom and click.
+down and the places inside it slide up. Open the globe and every one of **1,142 places
+across 219 countries and regions** is pinned on a sphere you can spin, zoom and click.
 
 Then the part this edition adds: **record where you have been**.
 
@@ -15,20 +15,36 @@ Then the part this edition adds: **record where you have been**.
 ## What it does
 
 ### The atlas
-- **207 countries**, each with a headline landmark on its own map, plus **1,148 places**.
+- **219 countries and regions**, each with a headline landmark on its own map, plus **1,142 places**.
   China and the USA carry 30 each, the big destinations 11–12, the rest 4–6.
 - Every place: bilingual name and blurb, category, real coordinates, best months and a
   local tip. Every country: currency, visa, language, safety and a seasonal note.
-- Photographs for **1,068 of 1,106** places, inlined as WebP and loaded on demand.
+- Photographs for **1,105 of 1,142** places, inlined as WebP and loaded on demand.
 - 12 hand-built immersive destinations with procedural scenes, and six long-form
   travel guides.
+
+### Plan and AI itinerary
+- The **Plan** tab opens on a destination decision board: filter by month, trip length,
+  interests and budget, then compare up to three destinations side by side.
+- Switch to **All attractions** to browse the full **1,142-place** catalogue. Search
+  across English and Chinese names, countries, blurbs and tips; filter by seven
+  categories and 219 destinations; load 36 places at a time.
+- **Plan around this** on any place card seeds the AI brief with that place as a
+  must-see and opens the planner.
+- The planner returns a **structured day-by-day itinerary** — time, type, activity,
+  transport and cost — which you can edit, save in this browser, share as text, or
+  print to PDF. Bring your own OpenAI-compatible or Anthropic key; the key stays in
+  local storage.
+- Sources and update dates are shown for the editorial data. Visa and safety notes say
+  which passport assumptions they make, and point to official sources rather than
+  pretending to be a live advisory.
 
 ### Footprints — your own layer
 - Reachable from **Footprints in the top navigation**, the Footprints tab in the atlas,
   or Menu → My footprints.
 - **Type a place and it pins itself.** The name is resolved against the built-in atlas
-  index first (1,148 places and 207 countries), then against OpenStreetMap if it is
-  somewhere else in the world. Coordinates are optional — fill them only if you want
+  index first (1,142 places and 219 countries and regions), then against OpenStreetMap if
+  it is somewhere else in the world. Coordinates are optional — fill them only if you want
   to be exact. The preview globe swings to the place and shows a pulsing pin before
   you even save.
 - Attach a **photo**, a date and a note.
@@ -117,7 +133,7 @@ To publish, drop the whole folder on GitHub Pages, Netlify, or any static host.
 
 | File | What it is |
 |---|---|
-| `index.html` | the whole app: markup, styles and logic in one file, ~1.4 MB |
+| `index.html` | the whole app: markup, styles and logic in one file, ~1.6 MB |
 | `assets/*.webp` | 1,118 photographs, fetched only when needed |
 | `data/borders-admin0.js` | country boundaries, 117 KB |
 | `data/borders-admin1.js` | province boundaries, 527 KB (global, 1:10m) |
@@ -145,7 +161,7 @@ time you switch it on.
 
 | | |
 |---|---|
-| Page (gzipped) | ~500 KB |
+| Page (gzipped) | ~535 KB |
 | First paint downloads | the page + **2** images |
 | Boundaries + labels | lazy, 8 KB–527 KB per layer, on first use only |
 | Photographs | 4–13 KB each, cached a year |
