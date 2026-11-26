@@ -643,10 +643,16 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
 .info-pop{position:absolute;z-index:38;max-width:min(340px,84vw);padding:13px 15px;border-radius:14px;
   border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(26,26,32,.99),rgba(14,14,18,.99));
   box-shadow:0 24px 60px rgba(0,0,0,.7);opacity:0;visibility:hidden;transform:translateY(6px);
-  transition:opacity .28s ease,transform .34s cubic-bezier(.22,1,.36,1),visibility .28s}
-.info-pop.is-open{opacity:1;visibility:visible;transform:none}
+  transition:opacity .28s ease,transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear .34s}
+.info-pop.is-open{opacity:1;visibility:visible;transform:none;
+  transition:opacity .28s ease,transform .34s cubic-bezier(.22,1,.36,1),visibility 0s}
 .info-pop h5{margin:0 0 6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 .info-pop p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.86)}
+.info-pop .info-close{position:absolute;top:7px;right:7px;min-width:32px;min-height:32px}
+.info-pop h5{padding-right:34px}
+@media(max-width:640px){
+  .info-pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%!important;max-width:none;max-height:75dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + var(--safe-b));transform:translateY(12px)}
+}
 
 @media(max-width:900px){
   .sheet{inset:0;border-radius:0;border:0}
@@ -1049,6 +1055,401 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
   /* the sheet is full-bleed to the edges, so only its content is inset */
   .sheet{padding-left:var(--safe-l);padding-right:var(--safe-r)}
 }
+
+/* ==========================================================================
+   15. DECISION STUDIO + ROUTE LIBRARY
+   ========================================================================== */
+.pane[data-pane="plan"]{display:none}
+.pane.is-on[data-pane="plan"]{display:block;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.upgrade-pane{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(16px,4vw,54px) 80px}
+.upgrade-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:28px;align-items:end;
+  margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.upgrade-hero h3{font-family:var(--display);font-size:clamp(34px,4.8vw,64px);font-weight:400;line-height:1.02;
+  letter-spacing:-.025em;margin:8px 0 12px;max-width:20ch}
+.upgrade-hero p{font-size:14px;line-height:1.75;color:var(--dim);margin:0;max-width:62ch}
+.upgrade-hero .hero-note{padding:16px 18px;border:1px solid rgba(224,185,120,.28);border-radius:16px;
+  background:linear-gradient(145deg,rgba(224,185,120,.12),rgba(224,185,120,.025));font-size:12.5px}
+.eyebrow{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 14px}
+.section-heading h4{font-family:var(--display);font-weight:400;font-size:27px;margin:0}
+.section-heading p{font-size:12px;color:var(--dim);margin:0;line-height:1.6}
+.decision-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px;
+  border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+.decision-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.decision-field label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.decision-field select{width:100%;height:43px;padding:0 32px 0 12px;border:1px solid var(--line);border-radius:11px;
+  background:#151519;color:#fff;font:13px var(--ui);outline:none;color-scheme:dark}
+.decision-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,185,120,.13)}
+.decision-field--action{justify-content:end}
+.decision-field--action .btn{width:100%;height:43px}
+.decision-summary{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-size:12.5px;color:var(--dim)}
+.decision-summary strong{font-family:var(--display);font-size:25px;font-weight:400;color:#fff}
+.decision-summary .spacer{flex:1}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.decision-card{position:relative;display:flex;flex-direction:column;min-height:270px;padding:18px;border-radius:18px;
+  border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.decision-card:hover{transform:translateY(-3px);border-color:rgba(224,185,120,.42);background:rgba(224,185,120,.055)}
+.decision-card.is-compared{border-color:var(--accent);box-shadow:0 0 0 1px rgba(224,185,120,.16) inset}
+.decision-card .card-top{display:flex;align-items:flex-start;gap:10px}
+.decision-card h5{font-family:var(--display);font-size:28px;font-weight:400;line-height:1.05;margin:0}
+.decision-card .region{font-size:11px;color:var(--dim);margin:5px 0 0}
+.match-score{margin-left:auto;min-width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(224,185,120,.45);color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+.decision-card .reason{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.82);margin:15px 0}
+.decision-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.decision-tags span{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.decision-card .card-bottom{margin-top:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.decision-card .card-bottom .btn{height:34px;padding:0 11px;font-size:11.5px}
+.compare-toggle{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);cursor:pointer;
+  min-height:34px;padding:0 4px}
+.compare-toggle input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.source-line{font-size:10.5px;line-height:1.55;color:rgba(255,255,255,.5);margin:10px 0 0}
+.compare-tray{position:sticky;z-index:4;bottom:12px;display:flex;align-items:center;gap:10px;margin-top:16px;
+  padding:12px 14px;border:1px solid rgba(224,185,120,.38);border-radius:15px;background:rgba(20,19,19,.96);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(18px)}
+.compare-tray[hidden]{display:none}
+.compare-tray .names{font-size:12px;color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compare-panel{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(0,0,0,.2)}
+.compare-panel[hidden]{display:none}
+.compare-scroll{overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
+.compare-table th,.compare-table td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.55}
+.compare-table thead th{background:rgba(224,185,120,.09);font-family:var(--display);font-size:20px;font-weight:400}
+.compare-table tbody th{width:150px;color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+.compare-table tr:last-child th,.compare-table tr:last-child td{border-bottom:0}
+.empty-state{padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:rgba(255,255,255,.02)}
+.empty-state h5{font-family:var(--display);font-size:25px;font-weight:400;margin:0 0 8px}
+.empty-state p{color:var(--dim);font-size:13px;line-height:1.7;margin:0 auto 16px;max-width:48ch}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.route-card{position:relative;overflow:hidden;padding:22px;border:1px solid var(--line);border-radius:20px;
+  background:radial-gradient(120% 100% at 100% 0%,rgba(224,185,120,.11),transparent 58%),rgba(255,255,255,.028)}
+.route-card:nth-child(2n){background:radial-gradient(120% 100% at 0 0%,rgba(111,227,225,.075),transparent 58%),rgba(255,255,255,.028)}
+.route-card .route-index{position:absolute;right:16px;top:4px;font-family:var(--display);font-size:72px;line-height:1;
+  color:rgba(255,255,255,.045);pointer-events:none}
+.route-card h5{position:relative;font-family:var(--display);font-weight:400;font-size:29px;line-height:1.1;margin:10px 0;
+  max-width:16ch}
+.route-card p{position:relative;font-size:13px;line-height:1.7;color:var(--dim);margin:0 0 16px;max-width:52ch}
+.route-meta{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.route-meta span{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:rgba(255,255,255,.72)}
+.route-card .actions{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.case-card{padding:22px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+.case-card h5{font-family:var(--display);font-size:27px;font-weight:400;line-height:1.15;margin:9px 0}
+.case-card .case-intro{font-size:12.5px;color:var(--dim);line-height:1.65}
+.editorial-label{display:inline-flex;border:1px solid rgba(224,185,120,.4);border-radius:999px;padding:4px 9px;
+  color:var(--accent);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase}
+.day-outline{margin:14px 0;padding:0;list-style:none;counter-reset:outline}
+.day-outline li{counter-increment:outline;display:grid;grid-template-columns:24px 1fr;gap:9px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.55;color:rgba(255,255,255,.8)}
+.day-outline li:before{content:counter(outline,decimal-leading-zero);font-size:10px;color:var(--accent);padding-top:2px}
+.budget-list{margin:12px 0 0}
+.budget-list div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.budget-list dt{color:var(--dim)}
+.budget-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.budget-list .total{font-size:13px;color:#fff;border-bottom:0;padding-top:11px}
+.budget-list .total dt{color:#fff;font-weight:700}
+.estimate-note{font-size:10.5px!important;color:rgba(255,255,255,.52)!important;line-height:1.6;margin:12px 0 0!important}
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.trust-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.028)}
+.trust-card b{display:block;font-size:12px;margin-bottom:6px;color:#fff}
+.trust-card span{font-size:11.5px;line-height:1.65;color:var(--dim)}
+.source-ledger{width:100%;border-collapse:collapse;font-size:11.5px;margin:10px 0 22px}
+.source-ledger th,.source-ledger td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+.source-ledger thead th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.035)}
+.source-ledger tbody th{font-family:var(--display);font-size:17px;font-weight:400;white-space:nowrap}
+.source-ledger-wrap{overflow-x:auto}
+.source-ledger{min-width:850px}
+
+/* ==========================================================================
+   16. STRUCTURED ITINERARY STUDIO
+   ========================================================================== */
+.ai-modebar{display:flex;align-items:center;gap:5px;padding:8px 18px;border-bottom:1px solid var(--line);
+  background:rgba(0,0,0,.13);flex:0 0 auto}
+.ai-mode{height:30px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:transparent;
+  color:var(--dim);font-size:11.5px;cursor:pointer}
+.ai-mode[aria-selected="true"]{background:rgba(224,185,120,.14);border-color:rgba(224,185,120,.38);color:#fff}
+.save-state{margin-left:auto;font-size:10.5px;color:rgba(255,255,255,.45);white-space:nowrap}
+.itinerary-panel{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px 18px 30px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.itinerary-panel.is-on{display:block}
+.ai-modal.itinerary-view .ai-body,.ai-modal.itinerary-view .ai-foot{display:none}
+.itinerary-shell{max-width:760px;margin:0 auto}
+.itinerary-title-row{display:flex;align-items:flex-start;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.itinerary-title-row>div{flex:1;min-width:0}
+.itinerary-title-row h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;margin:4px 0 7px}
+.itinerary-title-row p{font-size:11.5px;line-height:1.6;color:var(--dim);margin:0}
+.itinerary-actions{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.itinerary-actions .btn{height:35px;padding:0 12px;font-size:11.5px}
+.itinerary-day{margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.027);overflow:hidden}
+.itinerary-day summary{display:flex;align-items:center;gap:12px;padding:13px 15px;list-style:none;cursor:pointer}
+.itinerary-day summary::-webkit-details-marker{display:none}
+.itinerary-day summary:after{content:'+';margin-left:auto;font-size:18px;color:var(--dim)}
+.itinerary-day[open] summary:after{content:'−'}
+.day-number{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+  border:1px solid rgba(224,185,120,.4);color:var(--accent);font-size:11px}
+.day-summary-text{min-width:0}
+.day-summary-text b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-summary-text span{display:block;font-size:10.5px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 15px 16px;border-top:1px solid var(--line)}
+.day-field{display:flex;flex-direction:column;gap:6px;padding-top:12px}
+.day-field--wide{grid-column:1/-1}
+.day-field label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.day-field input,.day-field textarea,.itinerary-name{width:100%;border:1px solid var(--line);border-radius:9px;
+  background:rgba(0,0,0,.27);color:#fff;font:12.5px/1.55 var(--ui);padding:9px 10px;outline:none;resize:vertical}
+.day-field textarea{min-height:62px}
+.day-field input:focus,.day-field textarea:focus,.itinerary-name:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,185,120,.1)}
+.day-remove{align-self:end;height:36px;font-size:10.5px;padding:0 10px}
+.itinerary-name{font-family:var(--display);font-size:22px;padding:8px 10px;margin-top:7px}
+.itinerary-add{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.itinerary-add p{font-size:10.5px;color:var(--dim);line-height:1.55;margin:0;max-width:48ch}
+.itinerary-empty{text-align:center;padding:44px 20px;border:1px dashed var(--line);border-radius:18px}
+.itinerary-empty h3{font-family:var(--display);font-weight:400;font-size:29px;margin:0 0 10px}
+.itinerary-empty p{font-size:12.5px;color:var(--dim);line-height:1.7;max-width:48ch;margin:0 auto 18px}
+.itinerary-print{display:none}
+
+.multi-select{position:relative;min-width:0}
+.multi-select summary{height:43px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:11px;
+  background:#151519;color:#fff;font-size:12px;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.multi-select summary::-webkit-details-marker{display:none}
+.multi-select[open] summary{border-color:var(--accent)}
+.multi-select .multi-pop{position:absolute;z-index:12;left:0;right:0;top:48px;min-width:180px;padding:7px;border:1px solid var(--line);
+  border-radius:12px;background:#19191e;box-shadow:0 18px 45px rgba(0,0,0,.55);max-height:240px;overflow-y:auto}
+.multi-select label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;font-size:11.5px;color:var(--dim);cursor:pointer}
+.multi-select label:hover{background:rgba(255,255,255,.07);color:#fff}
+.multi-select input{accent-color:var(--accent);width:15px;height:15px;margin:0}
+.estimate-badge{display:inline-flex;align-items:center;border:1px solid rgba(224,185,120,.42);border-radius:999px;
+  padding:3px 7px;color:var(--accent);font-size:9px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.source-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.source-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.028)}
+.source-card h5{font-size:13px;margin:9px 0 8px}
+.source-card p{font-size:11.5px!important;line-height:1.65!important;margin:0 0 9px!important;color:var(--dim)!important}
+.source-card .source-meta{padding-top:9px;border-top:1px solid var(--line);font-size:10px;line-height:1.65;color:rgba(255,255,255,.54)}
+.source-card a{color:var(--accent);text-underline-offset:3px}
+.source-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.diff-only{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--dim);padding:12px 14px 0}
+.diff-only input{accent-color:var(--accent)}
+@media(max-width:980px){
+  .source-cards{grid-template-columns:1fr}
+  .decision-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .decision-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places-toolbar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .places-reset{grid-column:1/-1;justify-self:start}
+  .trust-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .upgrade-pane{padding:24px 14px 64px}
+  .upgrade-hero{grid-template-columns:1fr;gap:16px}
+  .upgrade-hero h3{font-size:40px}
+  .decision-form{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+  .decision-field--action{grid-column:1/-1}
+  .decision-grid,.route-grid,.case-grid,.places-grid{grid-template-columns:1fr}
+  .places-toolbar{grid-template-columns:1fr}
+  .places-reset{grid-column:auto;justify-self:stretch}
+  .plan-viewtab{min-height:44px}
+  .places-field input,.places-field select{font-size:16px}
+  .section-heading{align-items:flex-start;flex-direction:column;gap:5px}
+  .compare-tray{bottom:8px;flex-wrap:wrap}
+  .compare-tray .names{flex-basis:100%}
+  .day-fields{grid-template-columns:1fr}
+  .day-field--wide{grid-column:auto}
+  .ai-modebar{padding:7px 12px}
+  .save-state{font-size:9.5px}
+  .itinerary-panel{padding:16px 13px 28px}
+  .itinerary-title-row h3{font-size:26px}
+}
+@media(max-width:390px){.decision-form{grid-template-columns:1fr}.decision-field--action{grid-column:auto}}
+@media print{
+  body.print-itinerary .ai-body,body.print-itinerary .ai-foot,body.print-itinerary .ai-config,
+  body.print-itinerary .ai-modebar,body.print-itinerary .itinerary-panel{display:none!important}
+  body.print-itinerary .itinerary-print{display:block!important;color:#111}
+  .itinerary-print h1{font:700 25px var(--ui);margin:0 0 5px}
+  .itinerary-print .print-meta{font-size:12px;color:#555;margin:0 0 18px}
+  .itinerary-print h2{font-size:17px;margin:20px 0 7px;page-break-after:avoid}
+  .itinerary-print p,.itinerary-print li{font-size:12px;line-height:1.55;color:#222}
+  .itinerary-print .print-day{page-break-inside:avoid;border-top:1px solid #bbb;padding-top:8px;margin-top:14px}
+  .itinerary-print dl{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:12px;margin:6px 0}
+  .itinerary-print dt{font-weight:700}.itinerary-print dd{margin:0}
+}
+.plan-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.plan-sidebar{position:sticky;top:0;display:flex;flex-direction:column;gap:14px}
+.plan-results{min-width:0}
+.decision-form{grid-template-columns:1fr;padding:16px}
+.decision-field input,.decision-field select,.source-controls select,.brief-fields input,.brief-fields select{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#151519;color:#fff;font:13px var(--ui);padding:9px 11px;color-scheme:dark}
+.decision-field input:focus-visible,.decision-field select:focus-visible,.source-controls select:focus-visible,.brief-fields input:focus-visible,.brief-fields select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chips{display:flex;flex-wrap:wrap;gap:7px}
+.filter-chip{min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:var(--dim);font:12px var(--ui);cursor:pointer}
+.filter-chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(224,185,120,.13);color:#fff}
+.active-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.active-filters button{border:1px solid rgba(224,185,120,.35);border-radius:999px;background:rgba(224,185,120,.08);color:#fff;padding:5px 9px;font-size:11px;cursor:pointer}
+.plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.plan-toolbar .spacer{flex:1}
+.result-card-media{aspect-ratio:16/9;margin:-18px -18px 16px;overflow:hidden;border-radius:17px 17px 0 0;background:#151515}
+.result-card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.decision-card{min-height:0}
+.decision-card h5{font-size:26px}
+.card-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.card-facts div{padding:8px;border-radius:9px;background:rgba(255,255,255,.035)}
+.card-facts span{display:block;font-size:10px;color:var(--dim);margin-bottom:3px}
+.card-facts b{font-size:12px;font-weight:500}
+.plan-viewbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.plan-viewtab{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:var(--dim);font:12.5px var(--ui);cursor:pointer}
+.plan-viewtab:hover{color:#fff;border-color:rgba(224,185,120,.4)}
+.plan-viewtab[aria-selected="true"]{border-color:var(--accent);background:rgba(224,185,120,.13);color:#fff}
+.plan-viewtab small{font-size:10.5px;color:var(--accent);border:1px solid rgba(224,185,120,.35);border-radius:999px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.places-toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(180px,1fr) auto;gap:10px;align-items:end;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+.places-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.places-field>span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.places-field input,.places-field select{width:100%;height:43px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#151519;color:#fff;font:13px var(--ui);outline:none;color-scheme:dark}
+.places-field input:focus-visible,.places-field select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.places-reset{height:43px;white-space:nowrap}
+.places-catbar{margin:14px 0}
+.places-count{font-size:12.5px;color:var(--dim);margin:12px 0}
+.places-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.place-card{position:relative;display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.018));transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.place-card:hover{transform:translateY(-3px);border-color:rgba(224,185,120,.42);background:rgba(224,185,120,.05)}
+.place-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:12px;margin-bottom:12px;background:#151515}
+.place-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.place-card:hover .place-media img{transform:scale(1.03)}
+.place-media .no-photo{height:100%;aspect-ratio:auto;margin:0;border-radius:0;padding:14px;text-align:center}
+.place-badge{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(12,12,14,.82);backdrop-filter:blur(8px);font-size:10px;color:#fff}
+.place-badge:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pin,#e0b978)}
+.place-card h5{font-family:var(--display);font-size:24px;font-weight:400;line-height:1.1;margin:0}
+.place-country{font-size:11px;color:var(--dim);margin:5px 0 0}
+.place-blurb{font-size:12px;line-height:1.65;color:rgba(255,255,255,.72);margin:10px 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.place-actions{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap}
+.place-actions .btn{height:34px;padding:0 11px;font-size:11.5px}
+.places-more-wrap{display:flex;justify-content:center;margin:18px 0 4px}
+.places-more{min-width:180px}
+.places-empty{margin-top:10px}
+.compare-picks{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.compare-picks button{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compare-scroll{position:relative;max-width:100%;outline:none}
+.compare-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.compare-table tbody th{position:sticky;left:0;z-index:1;background:#171719;min-width:104px}
+.compare-table td{min-width:168px}
+.compare-hint{padding:8px 14px;color:var(--dim);font-size:11px}
+.journal-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+.journal-viewbar{display:flex;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;overflow-x:auto}
+.journal-viewbar button{min-height:36px;white-space:nowrap}
+.journal-columns{display:flex;flex:1;min-height:0}
+.journal-columns .jr-list{flex:0 0 310px}
+.journal-columns .jr-read{flex:1}
+.jr-pick{width:100%;text-align:left}
+.jr-pick small{display:block;color:var(--dim);line-height:1.5;margin-top:5px}
+.route-source-pill{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px;border:1px solid rgba(224,185,120,.3);border-radius:12px;background:rgba(224,185,120,.08);font-size:11px;color:var(--dim)}
+.trip-brief{padding:10px 18px;border-bottom:1px solid var(--line);background:rgba(224,185,120,.035);font-size:11px;color:var(--dim)}
+.brief-summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brief-summary strong{color:#fff;font-weight:500}
+.brief-summary .spacer{flex:1}
+.brief-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.brief-fields label{display:flex;flex-direction:column;gap:5px;font-size:10px}
+.brief-fields .wide{grid-column:span 2}
+.generate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.generate-row span{font-size:10.5px;color:var(--dim);line-height:1.45}
+.generate-row .btn{flex:0 0 auto}
+.planner-workspace{display:flex;flex:1 1 auto;min-height:0;overflow:hidden}
+.planner-workspace .ai-body{width:100%}
+.local-dialog{width:min(680px,92vw);max-height:82dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#151519;color:#fff;padding:22px;box-shadow:0 30px 100px #000}
+.local-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.local-dialog--small{width:min(440px,92vw)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.dialog-head h3,.local-dialog h3{font-family:var(--display);font-size:27px;font-weight:400;margin:0}
+.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.saved-trip{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.saved-trip h4{margin:0 0 5px;font-size:14px}
+.saved-trip p{margin:0;color:var(--dim);font-size:11px}
+.saved-trip .saved-actions{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}
+.saved-trip input{min-height:38px;background:#0d0d10;color:#fff;border:1px solid var(--line);border-radius:9px;padding:8px}
+.persistent-error{padding:10px 12px;margin:10px 0;border:1px solid #ff9b9b;border-radius:10px;color:#ffbaba;font-size:12px}
+.item-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.itinerary-item{padding:11px;border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.16)}
+.item-fields{display:grid;grid-template-columns:70px 90px 1fr;gap:8px}
+.item-fields .wide{grid-column:1/-1}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.item-actions .btn{min-height:32px;padding:5px 8px;font-size:10px}
+.itinerary-item input,.itinerary-item textarea,.itinerary-item select{width:100%;border:1px solid var(--line);border-radius:8px;background:#111116;color:#fff;padding:8px;font:12px var(--ui)}
+.itinerary-item textarea{min-height:52px;resize:vertical}
+.weather-attribution{font-size:10px;color:var(--dim);line-height:1.5;margin-top:8px}
+.weather-attribution a{color:var(--accent)}
+@media(min-width:1100px){
+  .ai-modal{width:min(1180px,96vw)}
+  .planner-workspace.has-itinerary{display:grid;grid-template-columns:340px minmax(0,1fr)}
+  .planner-workspace.has-itinerary .ai-body{display:block;border-right:1px solid var(--line)}
+  .planner-workspace.has-itinerary .itinerary-panel{display:block}
+  .ai-modal:has(.planner-workspace.has-itinerary) .ai-body,.ai-modal:has(.planner-workspace.has-itinerary) .ai-foot{display:block}
+  .ai-modal:has(.planner-workspace.has-itinerary) .ai-foot{width:340px;border-right:1px solid var(--line);align-self:flex-start;margin-top:calc(-1 * var(--composer-h,0px))}
+}
+@media(max-width:1099px){
+  .plan-layout{grid-template-columns:1fr}
+  .plan-sidebar{position:static}
+  .decision-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brief-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places-toolbar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .places-reset{grid-column:1/-1;justify-self:start;height:auto;min-height:40px}
+}
+@media(max-width:760px){
+  .journal-columns{flex-direction:column;overflow-y:auto}
+  .journal-columns .jr-list{flex:0 0 auto;max-height:none}
+  .journal-columns .jr-read{overflow:visible}
+  .places-grid{grid-template-columns:1fr}
+  .places-toolbar{grid-template-columns:1fr}
+  .places-reset{grid-column:auto;justify-self:stretch}
+}
+@media(max-width:640px){
+  .ai-modal{width:100vw;height:100dvh;max-height:none;border-radius:0;padding-top:var(--safe-t);padding-bottom:var(--safe-b)}
+  .ai-input,textarea#ai-input{font-size:16px}
+  .decision-form{grid-template-columns:1fr}
+  .brief-fields{grid-template-columns:1fr}
+  .brief-fields .wide{grid-column:auto}
+  .generate-row{align-items:stretch;flex-direction:column}
+  .generate-row .btn{min-height:44px}
+  .compare-tray{padding-bottom:calc(12px + var(--safe-b))}
+  .compare-tray .btn{min-height:44px}
+  .filter-chip,.journal-viewbar button{min-height:44px}
+  .places-grid{grid-template-columns:1fr}
+  .places-toolbar{grid-template-columns:1fr}
+  .places-reset{grid-column:auto;justify-self:stretch}
+  .places-field input,.places-field select{font-size:16px}
+  .places-more{width:100%}
+  .item-fields{grid-template-columns:1fr 1fr}
+  .item-fields .wide{grid-column:1/-1}
+}
+.about-policies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.about-policies section{padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.028)}
+.about-policies h4{font-family:var(--display);font-size:21px;font-weight:400;margin:0 0 8px}
+.about-policies p{font-size:12px;line-height:1.65;color:var(--dim)}
+.source-meta{font-size:10.5px;line-height:1.6;color:var(--dim)}
+.source-meta summary{cursor:pointer;color:var(--accent);padding:7px 0}
+.source-meta a{color:var(--accent);text-underline-offset:3px}
+.source-missing{color:rgba(255,255,255,.62)}
+.decision-field legend,.brief-interests legend{font-size:10px;letter-spacing:.08em;color:var(--dim);margin-bottom:7px}
+.decision-field fieldset,.brief-interests{border:0;padding:0;margin:0;min-width:0}
+.brief-interests{grid-column:1/-1!important}
+.share-options{display:grid;gap:12px}
+.share-options label{display:flex;align-items:center;gap:9px;min-height:36px;font-size:13px}
+.share-options input{width:18px;height:18px;accent-color:var(--accent)}
+.itinerary-more{display:none}
+@media(max-width:900px){.about-policies{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .itinerary-actions .btn{min-height:44px}
+  .itinerary-secondary{display:none}
+  .itinerary-secondary.is-visible{display:inline-flex}
+  .itinerary-more{display:inline-flex}
+  .sheet-tabs,#sheet-tabs{overflow-x:auto;scrollbar-width:none}
+  #sheet-tabs button{min-height:44px;white-space:nowrap}
+  .local-dialog{padding:18px;padding-bottom:calc(18px + var(--safe-b))}
+}
+@media print{
+  @page{size:A4;margin:16mm}
+  body.print-itinerary .planner-workspace{display:block;overflow:visible}
+  body.print-itinerary .print-head{display:none!important}
+  body.print-itinerary .trip-brief{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.decision-card{transition:none}.decision-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1083,6 +1484,7 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
     <div class="header-actions">
       <nav class="nav" aria-label="Primary navigation">
         <a class="active" href="#explore" data-i18n="nav.explore">Explore</a>
+        <a href="#plan" data-i18n="nav.plan">Plan</a>
         <a href="#footprints" data-i18n="nav.footprints">Footprints</a>
         <a href="#journal" data-i18n="nav.journal">Journal</a>
         <a href="#about" data-i18n="nav.about">About</a>
@@ -1205,10 +1607,28 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
         </div>
       </div>
 
-      <div class="ai-body" id="ai-body" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+      <div class="trip-brief" id="trip-brief"></div>
+
+      <div class="ai-modebar" role="tablist" aria-label="Planner views">
+        <button class="ai-mode" id="ai-view-chat" type="button" role="tab" aria-selected="true" data-i18n="plan.chat">Conversation</button>
+        <button class="ai-mode" id="ai-view-itinerary" type="button" role="tab" aria-selected="false" data-i18n="plan.title">Your itinerary</button>
+        <span class="save-state" id="itinerary-save-state" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="planner-workspace" id="planner-workspace">
+        <div class="ai-body" id="ai-body" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+        <section class="itinerary-panel" id="itinerary-panel" role="tabpanel" aria-labelledby="ai-view-itinerary">
+          <div class="itinerary-shell" id="itinerary-shell"></div>
+        </section>
+      </div>
+      <div class="itinerary-print" id="itinerary-print"></div>
 
       <div class="ai-foot">
         <div class="quick" id="quick"></div>
+        <div class="generate-row">
+          <span id="generate-hint"></span>
+          <button class="btn btn--primary" id="generate-itinerary" type="button" data-i18n="plan.generateFull">Generate structured itinerary</button>
+        </div>
         <div class="composer">
           <textarea id="ai-input" rows="1" aria-label="Message" data-i18n-placeholder="ai.placeholder"
                     placeholder="Tell me your dates, budget and travel style…"></textarea>
@@ -1249,6 +1669,7 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
         <div class="spacer"></div>
         <nav class="tabs" id="sheet-tabs" role="tablist" aria-label="Sections">
           <button type="button" role="tab" data-tab="explore" aria-selected="true" data-i18n="tab.globe">Globe</button>
+          <button type="button" role="tab" data-tab="plan" aria-selected="false" data-i18n="tab.plan">Plan</button>
           <button type="button" role="tab" data-tab="footprints" aria-selected="false" data-i18n="tab.footprints">Footprints</button>
           <button type="button" role="tab" data-tab="journal" aria-selected="false" data-i18n="tab.journal">Journal</button>
           <button type="button" role="tab" data-tab="about" aria-selected="false" data-i18n="tab.about">About</button>
@@ -1285,9 +1706,18 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
           </aside>
         </section>
 
-        <section class="pane" data-pane="journal" role="tabpanel" aria-label="Journal">
-          <div class="jr-list" id="jr-list"></div>
-          <article class="jr-read" id="jr-read" tabindex="0"></article>
+        <section class="pane" data-pane="plan" role="tabpanel" aria-label="Trip planning">
+          <div class="upgrade-pane" id="decision-studio"></div>
+        </section>
+
+        <section class="pane" data-pane="journal" role="tabpanel" aria-label="Routes and editorial examples">
+          <div class="journal-shell">
+            <div class="journal-viewbar" id="journal-viewbar"></div>
+            <div class="journal-columns">
+              <div class="jr-list" id="jr-list"></div>
+              <article class="jr-read" id="jr-read" tabindex="0"></article>
+            </div>
+          </div>
         </section>
 
         <section class="pane" data-pane="footprints" role="tabpanel" aria-label="My footprints">
@@ -1389,6 +1819,11 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
         <circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><ellipse cx="12" cy="12" rx="3.9" ry="8.4"/>
       </svg><span data-i18n="menu.globe">World map &amp; hotspots</span><span class="mk">1</span>
     </button>
+    <button type="button" role="menuitem" data-act="plan">
+      <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/>
+      </svg><span data-i18n="menu.plan">Plan my trip</span><span class="mk">2</span>
+    </button>
     <button type="button" role="menuitem" data-act="footprints">
       <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
            stroke-linecap="round" stroke-linejoin="round">
@@ -1398,13 +1833,13 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
     </button>
     <button type="button" role="menuitem" data-act="journal">
       <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 9h4M9 12.5h4"/>
-      </svg><span data-i18n="menu.journal">Travel journal</span><span class="mk">2</span>
+        <circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c7 0 3-12 10-12M5 18h2"/>
+      </svg><span data-i18n="menu.routes">Routes & trip reports</span><span class="mk">3</span>
     </button>
     <button type="button" role="menuitem" data-act="about">
       <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
         <circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.5M12 7.6v.2"/>
-      </svg><span data-i18n="menu.about">About this project</span><span class="mk">3</span>
+      </svg><span data-i18n="menu.about">About this project</span><span class="mk">4</span>
     </button>
     <hr>
     <button type="button" role="menuitem" data-act="ai">
@@ -1436,10 +1871,31 @@ kbd{font-family:var(--ui);font-size:10.5px;border:1px solid var(--line);border-b
     </button>
   </div>
 
-  <div class="info-pop" id="info-pop" role="tooltip" aria-hidden="true">
+  <div class="info-pop" id="info-pop" role="dialog" aria-modal="false" aria-labelledby="info-title" aria-hidden="true">
+    <button class="icon-btn info-close" id="info-close" type="button" aria-label="Close information">×</button>
     <h5 id="info-title"></h5>
     <p id="info-body"></p>
   </div>
+
+  <dialog class="local-dialog" id="itinerary-manager" aria-labelledby="manager-title">
+    <div class="dialog-head"><h3 id="manager-title" data-i18n="plan.openSaved">Saved itineraries</h3><button class="icon-btn" type="button" data-dialog-close aria-label="Close">×</button></div>
+    <div id="itinerary-manager-body"></div>
+  </dialog>
+  <dialog class="local-dialog local-dialog--small" id="unsaved-dialog" aria-labelledby="unsaved-title">
+    <h3 id="unsaved-title" data-i18n="plan.unsavedTitle">Unsaved changes</h3>
+    <p data-i18n="plan.unsavedBody">Save this itinerary before continuing?</p>
+    <div class="dialog-actions"><button class="btn btn--primary" id="unsaved-save" type="button" data-i18n="plan.save">Save</button><button class="btn" id="unsaved-discard" type="button" data-i18n="plan.discard">Discard</button><button class="btn btn--ghost" id="unsaved-cancel" type="button" data-i18n="plan.cancel">Cancel</button></div>
+  </dialog>
+  <dialog class="local-dialog local-dialog--small" id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head"><h3 id="share-title" data-i18n="plan.shareOptions">Share options</h3><button class="icon-btn" type="button" data-dialog-close aria-label="Close">×</button></div>
+    <div class="share-options">
+      <label><input id="share-budget" type="checkbox" checked> <span data-i18n="plan.includeBudget">Include budget</span></label>
+      <label><input id="share-notes" type="checkbox" checked> <span data-i18n="plan.includeNotes">Include notes</span></label>
+      <label><input id="share-dates" type="checkbox" checked> <span data-i18n="plan.includeDates">Include exact dates</span></label>
+    </div>
+    <p class="source-line" data-i18n="plan.shareNote">Share as text. No public link is created.</p>
+    <div class="dialog-actions"><button class="btn btn--primary" id="share-now" type="button" data-i18n="plan.shareNow">Share text</button><button class="btn" id="share-copy" type="button" data-i18n="plan.copyFull">Copy full itinerary</button></div>
+  </dialog>
 
   <div class="loading" aria-hidden="true" data-i18n="loading">Preparing portal…</div>
 
@@ -3161,7 +3617,7 @@ function renderCountryMap(c, id, cx, cy, w, h, alpha) {
     }
     // neighbours are drawn for context, so fetch their detailed outlines too; the coarse
     // shape holds the place until each one arrives and the map redraws
-    for (let i = 0; i < near.length && i < 6; i++) loadRegionGeo(near[i]);
+    for (let i = 0; i < near.length && i < 6; i++) if (!PART_OF[near[i]]) loadRegionGeo(near[i]);
     for (let i = 0; i < near.length; i++) {
       const s2 = countryShape(near[i]);
       if (!s2 || !s2.rings.length) continue;
@@ -3261,6 +3717,7 @@ const I18N = {
     'ai.hint': 'Enter to send · Shift + Enter for a new line',
     'ai.fine': 'TerraPortal AI · generated advice, verify before booking',
     'ai.none': 'Not configured', 'ai.ready': 'Connected', 'ai.bad': 'Check settings',
+    'ai.netFail': 'Connection failed', 'ai.offline': 'Offline · no connection',
     'ai.testing': 'Testing…',
     'ai.welcome': 'I’m your TerraPortal advisor. You’re looking at **{dest}** right now — tell me how many days you have, your budget and who’s travelling, and I’ll build the route.',
     'ai.welcomeNoKey': 'Add an API key under ⚙️ settings and I can plan **{dest}** with you — transport, neighbourhoods, food and the traps to dodge.',
@@ -3380,6 +3837,7 @@ const I18N = {
     'ai.hint': 'Enter 发送 · Shift + Enter 换行',
     'ai.fine': 'TerraPortal AI · 内容由模型生成，预订前请核实',
     'ai.none': '未配置', 'ai.ready': '已连接', 'ai.bad': '请检查设置',
+    'ai.netFail': '网络连接失败', 'ai.offline': '离线 · 无网络连接',
     'ai.testing': '测试中…',
     'ai.welcome': '我是你的 TerraPortal 旅行顾问。你正在浏览 **{dest}** —— 告诉我天数、预算和同行人，我来帮你排路线。',
     'ai.welcomeNoKey': '在 ⚙️ 设置里填入 API Key，我就能陪你规划 **{dest}**：交通、住宿区域、必吃美食和避坑指南。',
@@ -4828,8 +5286,8 @@ function buildMeta() {
   const d = DEST[current];
   els.meta.innerHTML = '';
   [['currency', t('meta.currency'), d.meta.currency[LANG]],
-   ['visa', t('meta.visa'), d.meta.visa[LANG]],
-   ['safety', t('meta.safety'), d.meta.safety[LANG]]].forEach(row => {
+   ['visa', t('meta.visa'), t('source.general')],
+   ['safety', t('meta.safety'), d.meta.safety[LANG] + ' · ' + t('source.notLive')]].forEach(row => {
     const c = document.createElement('button');
     c.type = 'button';
     c.className = 'chip chip--action';
@@ -4849,6 +5307,8 @@ function buildMeta() {
   w.className = 'chip chip--action';
   w.id = 'weather-chip';
   w.textContent = '🌤 ' + t('meta.weather');
+  w.title = t('source.weatherCredit');
+  w.setAttribute('aria-label',t('meta.weather') + ' · ' + t('source.weatherCredit'));
   w.addEventListener('click', fetchWeather);
   els.meta.append(w);
 }
@@ -4895,7 +5355,11 @@ function render(first) {
     const dt = document.createElement('dt');
     dt.textContent = pair[0];
     const dd = document.createElement('dd');
-    dd.textContent = pair[1];
+    const label = String(pair[0]);
+    let value = String(pair[1]).replace(/Check vedur\.is and road\.is every morning;?/g,'Check official weather and road channels every morning;').replace(/每天早上查看 vedur\.is 与 road\.is；?/g,'每天早上查看官方天气与路况渠道；');
+    if (/visa|entry|签证|入境/i.test(label)) value = t('source.notDecision') + ' ' + t('source.officialChannel');
+    else if (/budget|cost|price|预算|费用|花费/i.test(label)) value += ' · ' + t('plan.estimate');
+    dd.textContent = value;
     row.append(dt, dd);
     els.facts.append(row);
   });
@@ -5065,6 +5529,8 @@ function applyI18n() {
   if (typeof refreshSheetText === 'function') refreshSheetText();
   if (typeof setAiStatus === 'function') setAiStatus();
   if (typeof renderContext === 'function') renderContext();
+  if (typeof renderBrief === 'function') renderBrief();
+  if (typeof renderItinerary === 'function') renderItinerary();
 }
 
 function setLang(next) {
@@ -12860,7 +13326,7 @@ const JOURNAL = [
           'Agree any taxi price before you get in, or just use the app.'
         ]],
         ['callout', 'Do not drink the tap water — and accept that everyone will offer to help you, for a fee. Being relaxed about that is half the trip.'],
-        ['facts', [['Oct–Apr', 'comfortable season'], ['25 USD', 'visa on arrival'], ['08:00', 'Giza opens'], ['3 sites', 'Cairo Pass break-even']]]
+        ['facts', [['Oct–Apr', 'comfortable season'], ['Official check', 'entry requirements'], ['08:00', 'Giza opens — verify'], ['Estimate', 'pass break-even not verified']]]
       ],
       zh: [
         ['h', '钱与小费'],
@@ -12878,7 +13344,7 @@ const JOURNAL = [
           '打车先谈好价再上车，或者干脆用 App。'
         ]],
         ['callout', '不要喝自来水 —— 另外要接受：每个人都会来帮你，然后收费。对这件事放松一点，旅程就顺了一半。'],
-        ['facts', [['10–4 月', '舒适季节'], ['25 美元', '落地签'], ['08:00', '吉萨开园'], ['3 个景点', 'Cairo Pass 回本']]]
+        ['facts', [['10–4 月', '舒适季节'], ['官方核验', '入境要求'], ['08:00', '吉萨开园时间待核验'], ['估算', '通票是否划算未核验']]]
       ]
     } },
 
@@ -12935,9 +13401,9 @@ const JOURNAL = [
       en: [
         ['h', 'Visas'],
         ['ul', [
-          '**Schengen**: 90 days in any 180 across the whole area — not 90 per country.',
-          '**Japan**: visa-free 90 days for 70+ nationalities.',
-          '**Egypt**: visa on arrival for US$25, or an e-visa in advance.',
+          '**Schengen**: check the current official area-wide rules for your passport and itinerary.',
+          '**Japan**: use the official MOFA list; eligibility is not inferred here.',
+          '**Egypt**: confirm the current process and any fee with an Egyptian embassy or consulate.',
           '**Iceland and Norway are Schengen; the UK is not.** A UK leg does not count against your Schengen days, but it does not reset them either.'
         ]],
         ['h', 'Money'],
@@ -13071,8 +13537,10 @@ const WARM = {
 const AI = { key: '', base: '', model: '' };
 const AI_STORE = 'tp.ai.v1';
 const chat = { messages: [], streaming: false, controller: null };
+let aiContextId = null;
 
 const transitionLayer = $('transition-layer');
+let aiReturnFocus = null;
 const modal = $('ai-modal');
 const aiBody = $('ai-body');
 const aiInput = $('ai-input');
@@ -13405,7 +13873,7 @@ function setAiStatus(mode, note) {
 }
 
 function renderContext() {
-  const d = DEST[current];
+  const d = DEST[aiContextId] || DEST[current];
   $('ai-context').textContent = t('ai.context', { dest: d.name[LANG] }) + ' · ' + d.region[LANG];
 }
 
@@ -13418,7 +13886,7 @@ function openConfig(force) {
 }
 
 function systemPrompt() {
-  const d = DEST[current];
+  const d = DEST[aiContextId] || DEST[current];
   const snapshot = (d.facts[LANG] || d.facts.en).map(f => f[0] + ': ' + f[1]).join(' | ');
   const dest = LANG === 'zh'
     ? d.name.zh + '（' + d.name.en + '，' + d.region.zh + '）'
@@ -13454,7 +13922,7 @@ function abortStream() {
   if (chat.controller) { try { chat.controller.abort(); } catch (e) { /* ignore */ } }
 }
 
-async function send(text) {
+async function send(text, structured) {
   text = (text || '').trim();
   if (!text || chat.streaming) return;
   if (!AI.key) {
@@ -13480,14 +13948,15 @@ async function send(text) {
   const typer = typewriter(md, () => raw);
 
   try {
-    const payload = [{ role: 'system', content: systemPrompt() }]
-      .concat(chat.messages.slice(-14));
+    const payload = [{ role: 'system', content: structured ? t('ai.system',{destination:destinationName(trip.brief.destinationId)}) : systemPrompt() }]
+      .concat(structured ? [{ role: 'user', content: text }] : chat.messages.slice(-14));
     await streamChat(payload, d => { raw += d; }, controller.signal);
     await typer.finish();
     if (!raw.trim()) throw { code: 'empty' };
     chat.messages.push({ role: 'assistant', content: raw });
     addActions(msgEl, raw);
     setAiStatus('ok');
+    if (structured) acceptStructuredItinerary(raw);
   } catch (err) {
     typer.stop();
     if (raw.trim()) {
@@ -13508,36 +13977,72 @@ async function send(text) {
     e.querySelector('.bubble').textContent = msg;
     aiBody.append(e);
     aiBody.scrollTop = aiBody.scrollHeight;
-    setAiStatus('bad');
+    const netOnly = err && err.code === 'net';
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    setAiStatus('bad', netOnly ? t(offline ? 'ai.offline' : 'ai.netFail') : undefined);
   } finally {
     chat.streaming = false;
     chat.controller = null;
+    trip.generating = false;
+    renderBrief();
     $('ai-send').disabled = false;
-    aiInput.focus();
+    focusAiInput();
   }
 }
 
 /* -------------------------------------------------------------- modal control */
 function seedChat() {
-  const d = DEST[current];
+  const d = DEST[aiContextId] || DEST[current];
   chat.messages = [];
   aiBody.innerHTML = '';
   const ready = !!(AI.key && AI.base && AI.model);
   addMessage('ai', t(ready ? 'ai.welcome' : 'ai.welcomeNoKey', { dest: d.name[LANG] }), { welcome: true });
 }
 
-function openAi() {
+function focusAiInput(delay) {
+  const run = () => {
+    if (trip.view === 'chat' && transitionLayer.classList.contains('is-open')) aiInput.focus();
+  };
+  if (delay === undefined) run(); else setTimeout(run, delay);
+}
+
+function openAi(returnFocus,destinationId) {
+  aiContextId = destinationId && DEST[destinationId] ? destinationId : current;
+  if (!transitionLayer.classList.contains('is-open')) {
+    const active = document.activeElement;
+    aiReturnFocus = returnFocus || (active && active.id === 'ai-open' ? active : $('ai-open'));
+  }
   transitionLayer.classList.add('is-open');
   transitionLayer.setAttribute('aria-hidden', 'false');
   renderContext();
   if (!chat.messages.length) seedChat();
-  setTimeout(() => aiInput.focus(), 240);
+  renderBrief();
+  renderItinerary();
+  setPlannerView(trip.view);
+  focusAiInput(240);
 }
 
-function closeAi() {
+function restoreAiFocus(target) {
+  const candidates = [target, $('ai-open')];
+  for (const el of candidates) {
+    if (!el || !document.contains(el)) continue;
+    el.focus();
+    if (document.activeElement === el) return;
+  }
+}
+
+function performCloseAi() {
+  const returnTarget = aiReturnFocus || $('ai-open');
+  aiReturnFocus = null;
   transitionLayer.classList.remove('is-open');
   transitionLayer.setAttribute('aria-hidden', 'true');
   abortStream();
+  restoreAiFocus(returnTarget);
+  setTimeout(() => restoreAiFocus(returnTarget), 90);
+}
+function closeAi(force) {
+  if (force === true) { performCloseAi(); return; }
+  requestUnsaved(performCloseAi);
 }
 
 function modalFocusables() {
@@ -13949,7 +14454,9 @@ function closeSheet() {
 function setTab(tab) {
   sheetState.tab = tab;
   document.querySelectorAll('#sheet-tabs button').forEach(b => {
-    b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    const selected = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', String(selected));
+    b.tabIndex = selected ? 0 : -1;
   });
   document.querySelectorAll('.pane').forEach(p => {
     p.classList.toggle('is-on', p.dataset.pane === tab);
@@ -14082,7 +14589,7 @@ function renderSpotCard(s) {
       ? s.name.zh + '：帮我排一个 7 天的行程，含交通、住宿区域和必吃。'
       : s.name.en + ': plan me 7 days there — transport, where to stay, and what to eat.');
     autoGrow();
-    setTimeout(() => { aiInput.focus(); }, 300);
+    focusAiInput(300);
   });
   const cp = document.createElement('button');
   cp.type = 'button'; cp.textContent = t('spot.copy');
@@ -14254,7 +14761,7 @@ function renderDrawer() {
         ? p.name.zh + '：给我一份一日游路线，含交通、必吃和避坑。'
         : p.name.en + ': give me a one-day plan — transport, what to eat, what to avoid.');
       autoGrow();
-      setTimeout(() => aiInput.focus(), 300);
+      focusAiInput(300);
     });
     acts.append(globeBtn, aiBtn);
 
@@ -14378,7 +14885,8 @@ function refreshSheetText() {
   renderSpotFilters();
   renderSpotList(list);
   renderSpotCard(list[globe.focus]);
-  renderJournal();
+  renderPlan();
+  renderRoutesAndCases();
   renderAbout();
   if (globe.running) globeResize();
 }
@@ -14445,6 +14953,8 @@ function renderAbout() {
   const box = $('ab-body');
   if (!box) return;
   box.innerHTML = '<h3>' + t('tab.about') + ' · TerraPortal</h3>'
+    + '<div class="about-policies"><section><h4>' + escapeHtml(t('source.reviewPolicy')) + '</h4><p>' + escapeHtml(t('source.reviewPolicyBody')) + '</p></section><section><h4>' + escapeHtml(t('source.updatesPolicy')) + '</h4><p>' + escapeHtml(t('source.updatesBody')) + '</p><button class="btn" type="button" data-copy-ref="about:terraportal">' + escapeHtml(t('source.copyRef')) + '</button></section><section><h4>' + escapeHtml(t('source.examplesPolicy')) + '</h4><p>' + escapeHtml(t('source.examplesBody')) + '</p></section></div>'
+    + '<div class="weather-attribution"><strong>' + escapeHtml(t('source.weatherCredit')) + '</strong><p>' + escapeHtml(t('source.weatherNote')) + '</p>' + sourceLink('weather_openmeteo') + ' · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>'
     + '<p class="lede">' + mdInline(ABOUT.lede[LANG]) + '</p>'
     + renderBlocks(ABOUT.body[LANG]);
 }
@@ -14471,11 +14981,17 @@ function closeMenu() {
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
+let infoAnchor = null;
 function showInfo(title, body, anchor) {
   const p = $('info-pop');
   if (!p) return;
+  if (infoAnchor && infoAnchor !== anchor) infoAnchor.setAttribute('aria-expanded', 'false');
+  infoAnchor = anchor;
   $('info-title').textContent = title;
   $('info-body').textContent = body;
+  $('info-close').setAttribute('aria-label', LANG === 'zh' ? '关闭信息' : 'Close information');
+  anchor.setAttribute('aria-controls', 'info-pop');
+  anchor.setAttribute('aria-expanded', 'true');
   p.classList.add('is-open');
   p.setAttribute('aria-hidden', 'false');
   const r = anchor.getBoundingClientRect();
@@ -14488,12 +15004,23 @@ function showInfo(title, body, anchor) {
   let top = r.bottom + 10;
   if (top + ph > innerHeight - 12) top = Math.max(12, r.top - ph - 10);
   p.style.top = top + 'px';
+  const focusClose = () => { if (p.classList.contains('is-open')) $('info-close').focus(); };
+  void p.offsetWidth;
+  focusClose();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(focusClose);
 }
 function hideInfo() {
   const p = $('info-pop');
   if (!p) return;
+  const wasOpen = p.classList.contains('is-open');
+  const returnTo = infoAnchor;
+  infoAnchor = null;
   p.classList.remove('is-open');
   p.setAttribute('aria-hidden', 'true');
+  if (returnTo) {
+    returnTo.setAttribute('aria-expanded', 'false');
+    if (wasOpen && document.contains(returnTo)) returnTo.focus();
+  }
 }
 
 /* chip copy: practical detail per destination */
@@ -14503,12 +15030,12 @@ const CHIP_INFO = {
     zh: '日本、法国、冰岛几乎到处都能刷卡。埃及仍以现金为主 —— 备好小额纸币付小费和门票，换钱请去银行而不是街上。'
   },
   visa: {
-    en: 'Check your own nationality: Japan is visa-free for 90 days for 70+ countries; France and Iceland fall under Schengen (90 days in any 180 across the whole area); Egypt issues a visa on arrival for US$25.',
-    zh: '请按自己的国籍核对：日本对 70 多个国家免签 90 天；法国与冰岛属申根（整个区域任意 180 天内 90 天）；埃及可落地签，25 美元。'
+    en: 'General guidance only, not an entry decision. Requirements depend on your passport, purpose and current rules. Use the official source in Plan and confirm before travel.',
+    zh: '仅提供通用提示，不作入境结论。要求取决于护照、旅行目的与最新规定。请在 Plan 中查看官方入口，并在出行前核实。'
   },
   safety: {
-    en: 'Japan and Iceland are among the safest countries on earth. In Paris the risk is pickpockets on the Métro and RER B. In Egypt use licensed guides, agree prices first, and avoid unescorted desert trips.',
-    zh: '日本和冰岛属于全球最安全的国家之列。巴黎的风险是地铁和 RER B 上的扒手。埃及请用持证向导，先谈好价格，不要独自进入沙漠区域。'
+    en: 'This is not a live advisory. Check the latest government guidance, local weather and transport notices before and during your trip.',
+    zh: '这不是实时安全预警。请在出行前和旅途中查看最新政府提示、当地天气与交通通告。'
   }
 };
 
@@ -14537,7 +15064,7 @@ function wireSheet() {
     a.addEventListener('click', e => {
       e.preventDefault();
       document.querySelectorAll('.nav a').forEach(x => x.classList.toggle('active', x === a));
-      const map = { '#explore': 'explore', '#footprints': 'footprints', '#journal': 'journal', '#about': 'about' };
+const map = { '#explore': 'explore', '#plan': 'plan', '#footprints': 'footprints', '#journal': 'journal', '#about': 'about' };
       openSheet(map[a.getAttribute('href')] || 'explore');
     });
   });
@@ -14618,6 +15145,13 @@ function wireSheet() {
   document.querySelectorAll('#sheet-tabs button').forEach(b => {
     b.addEventListener('click', () => setTab(b.dataset.tab));
   });
+  $('sheet-tabs').addEventListener('keydown',e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || !e.target.matches('[role="tab"]')) return;
+    e.preventDefault();
+    const tabs = [...$('sheet-tabs').querySelectorAll('[role="tab"]')], currentIndex = tabs.indexOf(e.target);
+    const nextIndex = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 : (currentIndex + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    setTab(tabs[nextIndex].dataset.tab); tabs[nextIndex].focus();
+  });
 
   // menu popover
   $('menu-button').addEventListener('click', e => {
@@ -14630,6 +15164,7 @@ function wireSheet() {
       const act = b.dataset.act;
       closeMenu();
       if (act === 'explore') openSheet('explore');
+      else if (act === 'plan') openSheet('plan');
       else if (act === 'footprints') openSheet('footprints');
       else if (act === 'journal') openSheet('journal');
       else if (act === 'about') openSheet('about');
@@ -14756,6 +15291,13 @@ function wireSheet() {
     const infoOpen = $('info-pop').classList.contains('is-open');
     const menuOpen = $('menu-pop').classList.contains('is-open');
 
+    if (infoOpen && e.key === 'Tab') {
+      const items = Array.from($('info-pop').querySelectorAll('button,a[href]'));
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); return; }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); return; }
+    }
     if (e.key === 'Escape') {
       if ($('places-drawer').classList.contains('is-open')) { openDrawer(false); return; }
       if (infoOpen) { hideInfo(); return; }
@@ -14778,8 +15320,9 @@ function wireSheet() {
     }
     if (!worldSheetOpen) return;
     if (e.key === '1') { setTab('explore'); return; }
-    if (e.key === '2') { setTab('journal'); return; }
-    if (e.key === '3') { setTab('about'); return; }
+    if (e.key === '2') { setTab('plan'); return; }
+    if (e.key === '3') { setTab('journal'); return; }
+    if (e.key === '4') { setTab('about'); return; }
     if (sheetState.tab !== 'explore') return;
 
     // zoom from the keyboard too
@@ -16044,10 +16587,968 @@ function initCommunity() {
 }
 
 /* ==========================================================================
+   G2. DECISION, SOURCES, ROUTES + ITINERARY DATA
+   ========================================================================== */
+Object.assign(I18N.en, {
+  'nav.decide':'Decide','tab.decide':'Decide','tab.routes':'Routes','menu.decide':'Find & compare destinations','menu.routes':'Theme routes & examples',
+  'filter.title':'Find your place','filter.sub':'Five answers, then a short list. No account, no tracking.','filter.month':'When are you going?','filter.monthAny':'Any month',
+  'filter.budget':'Daily budget','filter.budgetAny':'Any budget','filter.days':'Trip length','filter.daysAny':'Any length','filter.interest':'Interests','filter.companion':'Travelling with',
+  'filter.anyInterest':'Any interests','filter.anyCompanion':'Any group','filter.apply':'Show matches','filter.reset':'Reset','filter.results':'{n} places match','filter.none':'No place matches all five filters.',
+  'filter.noneHint':'Drop one filter — or tell the AI what matters most.','filter.clear':'Clear filters','filter.note':'Budgets are editorial estimates, not live prices.',
+  'filter.chip.month':'In season','filter.chip.budget':'Budget fits','filter.chip.days':'Trip length fits','filter.chip.interest':'Interest match','filter.chip.companion':'Good for your group',
+  'filter.budget.value':'Under US$80','filter.budget.mid':'US$80–150','filter.budget.premium':'US$150–300','filter.budget.luxury':'US$300+',
+  'filter.days.weekend':'1–3 days','filter.days.week':'4–7 days','filter.days.twoWeeks':'8–14 days','filter.days.long':'15+ days',
+  'filter.interest.city':'Cities','filter.interest.heritage':'Heritage','filter.interest.nature':'Nature','filter.interest.island':'Islands','filter.interest.mountain':'Mountains','filter.interest.wildlife':'Wildlife','filter.interest.polar':'Polar','filter.interest.food':'Food',
+  'filter.companion.solo':'Solo','filter.companion.couple':'Partner','filter.companion.friends':'Friends','filter.companion.family':'Kids','filter.companion.parents':'Parents','filter.companion.accessible':'Accessibility needs',
+  'compare.title':'Compare','compare.add':'Add to compare','compare.added':'Added','compare.remove':'Remove','compare.tray':'{n}/3 selected','compare.full':'Compare up to three places','compare.open':'Compare selected','compare.close':'Close','compare.clear':'Clear',
+  'compare.empty':'Pick two or three places to compare side by side.','compare.onlyDiff':'Show differences only','compare.note':'Estimates and general guidance. Verify visa and safety details with official sources before booking.',
+  'compare.field.budget':'Daily budget (est.)','compare.field.months':'Best months','compare.field.visa':'Visa (general)','compare.field.safety':'Safety note','compare.field.lang':'Language','compare.field.currency':'Currency','compare.field.transport':'Getting around','compare.field.bestFor':'Best for','compare.field.updated':'Information updated',
+  'compare.transportNote':'1–5 editorial score for public transport and intercity connections.','compare.visit':'Explore','compare.sources':'Source notes',
+  'picks.title':'Where to go this month','picks.sub':'Matched to the best-season notes already in the atlas.','picks.note':'Editorial picks, not live demand. Weather varies by year.','picks.cta':'Plan this trip',
+  'plan.chat':'Conversation','plan.title':'Your itinerary','plan.sub':'A draft you can edit, save and print.','plan.emptyTitle':'No itinerary yet','plan.empty':'Tell the AI your days, budget and pace — or start from a Journal route.','plan.startRoute':'Start from a route','plan.askAi':'Let the AI choose',
+  'plan.what':'What helps','plan.whatBody':'Dates or trip length, budget, travellers, pace, and anything you must see or avoid.','plan.generate':'Generate itinerary','plan.estimate':'Estimate','plan.disclaimer':'AI draft. Verify opening hours, prices and entry rules before you travel.',
+  'plan.why':'Why this plan','plan.bookAhead':'Book ahead','plan.bookNote':'A checklist only — no booking links.','plan.dayBudget':'Day budget','plan.tripBudget':'Trip budget','plan.includes':'Includes','plan.excludes':'Excludes','plan.day':'Day {n}','plan.transport':'Getting there','plan.meal':'Eat','plan.backup':'If plans change','plan.total':'Estimated total',
+  'plan.save':'Save','plan.saved':'Saved in this browser','plan.savedLocal':'Saved only in this browser. No account, no sync.','plan.share':'Share','plan.shareNote':'Share as text. No public link is created.','plan.copy':'Copy as Markdown','plan.copied':'Itinerary copied','plan.export':'Print / PDF','plan.addDay':'Add a day','plan.removeStop':'Remove','plan.limit':'One itinerary at a time. Saving replaces the current draft.','plan.noLive':'No live prices or availability. Costs are estimates.','plan.noVisaDecision':'This is not a visa decision. Check the official source for your passport.','plan.plain':'This model returned plain text. You can still copy and print it, or turn it into an editable draft.','plan.structure':'Make editable','plan.summary':'Summary','plan.route':'Route','plan.base':'Base','plan.theme':'Theme','plan.titleField':'Itinerary title','plan.notSaved':'Unsaved changes','plan.restored':'Restored from this browser','plan.shared':'Share sheet opened','plan.shareFallback':'Sharing unavailable — itinerary copied instead','plan.invalid':'The structured plan was incomplete. An editable draft was created instead.',
+  'source.title':'Know what to verify','source.sub':'Official starting points, honest dates and clear gaps. No visa decisions, no live prices.','source.visa':'Visa & entry','source.budget':'Budget','source.safety':'Safety','source.official':'Official','source.estimate':'Editorial estimate','source.live':'Live','source.pending':'Link pending verification','source.verified':'Link checked','source.missing':'Source not connected','source.updated':'Content compiled {date}','source.review':'Next review {date}','source.applicable':'Applies to','source.view':'Official source','source.note':'Policies and prices change. Confirm with the official source.','source.budgetBasis':'Basis: editorial estimate from public price ranges; not a live quote.','source.safetyNote':'Not a live advisory. Check the latest government advisory.','source.nationalityPrompt':'Choose a passport to see the right official source.','source.notDecision':'General information, not a visa decision.','source.noNationalityData':'Per-nationality visa data is not connected yet.','source.visaScope':'Check the official list for your passport; rules can change without notice.','source.destination':'Destination','source.passport':'Passport / nationality','source.passportAny':'Select a passport','source.general':'General guidance · check for your passport','source.notLive':'Not a live advisory','source.fx':'Exchange rates are not connected.',
+  'route.title':'Routes worth copying','route.sub':'Field notes turned into starting points. Every route can become your itinerary.','route.days':'{n} days','route.best':'Best months','route.basedOn':'Based on the Journal','route.cta':'Build my itinerary','route.prefill':'The route, days and pace are prefilled. Edit anything before generating.','route.noAi':'The route is free to read. Add a key to turn it into a plan.','route.editorNote':'An editorial route, not a traveller’s report.','route.journalLink':'Read the full Journal entry','route.inlineCta':'Turn this route into a day-by-day plan','route.noFavorites':'No favourites. Save the itinerary itself if you want to keep it.','route.estimateNote':'Route costs are editorial estimates, not a traveller’s bill.','route.from':'From {route}',
+  'case.title':'Two routes, in detail','case.sub':'Editorial examples with estimated costs — not user stories.','case.badge':'Editorial example','case.perPerson':'Per person, excluding international flights','case.assumption':'Assumes double occupancy and mid-range choices.','case.total':'Estimated total','case.disclaimer':'Estimates only. No live prices, no affiliate links.','case.noUserStory':'These are not traveller reports or real bills.','case.accommodation':'Accommodation','case.food':'Food','case.local':'Local transport & entries','case.rail':'Intercity rail / passes','case.insurance':'Insurance & extras','case.car':'4WD hire, shared by 2','case.fuel':'Fuel, shared by 2','case.activities':'Entries & activities'
+});
+Object.assign(I18N.zh, {
+  'nav.decide':'决策','tab.decide':'决策','tab.routes':'路线','menu.decide':'目的地筛选与对比','menu.routes':'主题路线与案例',
+  'filter.title':'找到适合你的目的地','filter.sub':'回答五个问题，得到一份短名单。无需账号，不做追踪。','filter.month':'什么时候出发？','filter.monthAny':'任意月份',
+  'filter.budget':'每日预算','filter.budgetAny':'不限预算','filter.days':'旅行天数','filter.daysAny':'不限天数','filter.interest':'兴趣','filter.companion':'同行人',
+  'filter.anyInterest':'不限兴趣','filter.anyCompanion':'不限同行人','filter.apply':'查看匹配','filter.reset':'重置','filter.results':'{n} 个目的地匹配','filter.none':'没有目的地同时满足全部五个条件。',
+  'filter.noneHint':'去掉一个条件，或告诉 AI 你最在意什么。','filter.clear':'清除筛选','filter.note':'预算为编辑估算，不是实时价格。',
+  'filter.chip.month':'本月适宜','filter.chip.budget':'预算匹配','filter.chip.days':'天数合适','filter.chip.interest':'兴趣匹配','filter.chip.companion':'适合同行人',
+  'filter.budget.value':'80 美元以下','filter.budget.mid':'80–150 美元','filter.budget.premium':'150–300 美元','filter.budget.luxury':'300 美元以上',
+  'filter.days.weekend':'1–3 天','filter.days.week':'4–7 天','filter.days.twoWeeks':'8–14 天','filter.days.long':'15 天以上',
+  'filter.interest.city':'城市','filter.interest.heritage':'古迹','filter.interest.nature':'自然','filter.interest.island':'海岛','filter.interest.mountain':'雪山','filter.interest.wildlife':'野性','filter.interest.polar':'极地','filter.interest.food':'美食',
+  'filter.companion.solo':'独行','filter.companion.couple':'情侣 / 伴侣','filter.companion.friends':'朋友','filter.companion.family':'亲子','filter.companion.parents':'父母 / 长辈','filter.companion.accessible':'无障碍需求',
+  'compare.title':'目的地对比','compare.add':'加入对比','compare.added':'已加入','compare.remove':'移除','compare.tray':'已选 {n}/3','compare.full':'最多对比三个目的地','compare.open':'对比已选','compare.close':'关闭','compare.clear':'清空',
+  'compare.empty':'选择两到三个目的地并排对比。','compare.onlyDiff':'仅看差异','compare.note':'预算为估算，签证与安全为通用提示。出行前请以官方来源核实。',
+  'compare.field.budget':'每日预算（估算）','compare.field.months':'最佳月份','compare.field.visa':'签证（通用提示）','compare.field.safety':'安全提示','compare.field.lang':'语言','compare.field.currency':'货币','compare.field.transport':'交通便利度','compare.field.bestFor':'适合','compare.field.updated':'信息更新时间',
+  'compare.transportNote':'公共交通与城际衔接的编辑评分（1–5）。','compare.visit':'探索','compare.sources':'来源说明',
+  'picks.title':'本月适合去哪里','picks.sub':'根据图集里已有的最佳季节整理。','picks.note':'编辑推荐，不是实时热度；天气逐年不同。','picks.cta':'规划这趟旅行',
+  'plan.chat':'对话','plan.title':'你的行程单','plan.sub':'一份可编辑、可保存、可打印的草稿。','plan.emptyTitle':'还没有行程','plan.empty':'告诉 AI 天数、预算和节奏，或从一篇 Journal 路线开始。','plan.startRoute':'从路线开始','plan.askAi':'让 AI 帮我选',
+  'plan.what':'提供这些更准','plan.whatBody':'日期或天数、预算、同行人、节奏，以及必须去或必须避开的事。','plan.generate':'生成行程','plan.estimate':'估算','plan.disclaimer':'AI 草稿。出发前请核对开放时间、票价与入境规则。',
+  'plan.why':'为什么这样安排','plan.bookAhead':'提前预约','plan.bookNote':'只是提醒清单，不提供预订链接。','plan.dayBudget':'当日预算','plan.tripBudget':'全程预算','plan.includes':'包含','plan.excludes':'不含','plan.day':'第 {n} 天','plan.transport':'交通','plan.meal':'吃','plan.backup':'备选方案','plan.total':'估算合计',
+  'plan.save':'保存','plan.saved':'已保存在本浏览器','plan.savedLocal':'仅保存在本浏览器，无账号、无同步。','plan.share':'分享','plan.shareNote':'以文本分享，不创建公开链接。','plan.copy':'复制为 Markdown','plan.copied':'行程已复制','plan.export':'打印 / PDF','plan.addDay':'添加一天','plan.removeStop':'删除','plan.limit':'同时只保留一份行程；保存会覆盖当前草稿。','plan.noLive':'不提供实时价格或余位，费用为估算。','plan.noVisaDecision':'这里不判断签证结果，请按护照国籍核对官方来源。','plan.plain':'该模型返回了纯文本，你仍可复制和打印，或转换为可编辑草稿。','plan.structure':'转为行程','plan.summary':'概览','plan.route':'路线','plan.base':'落脚点','plan.theme':'主题','plan.titleField':'行程标题','plan.notSaved':'有未保存修改','plan.restored':'已恢复本浏览器中的行程','plan.shared':'已打开系统分享','plan.shareFallback':'当前无法系统分享，已改为复制行程','plan.invalid':'结构化行程不完整，已转换为可编辑草稿。',
+  'source.title':'知道该核实什么','source.sub':'官方查询起点、清楚的内容日期与缺口。不判断签证，不提供实时价格。','source.visa':'签证与入境','source.budget':'预算','source.safety':'安全','source.official':'官方','source.estimate':'编辑估算','source.live':'实时','source.pending':'链接待核验','source.verified':'链接已核验','source.missing':'来源未接入','source.updated':'内容整理 {date}','source.review':'下次复核 {date}','source.applicable':'适用国籍','source.view':'官方来源','source.note':'政策与价格会变化，请以官方来源为准。','source.budgetBasis':'口径：基于公开价格区间的编辑估算，非实时报价。','source.safetyNote':'非实时安全预警，请查看最新政府旅行提示。','source.nationalityPrompt':'选择护照签发地以显示对应官方来源。','source.notDecision':'通用信息，不构成签证结论。','source.noNationalityData':'按国籍的签证数据尚未接入。','source.visaScope':'请按护照核对官方名单；规定可能随时变化。','source.destination':'目的地','source.passport':'护照 / 国籍','source.passportAny':'选择护照签发地','source.general':'通用提示 · 请按护照核对官方来源','source.notLive':'非实时预警','source.fx':'汇率未接入实时数据。',
+  'route.title':'可以直接照着走的路线','route.sub':'把 Journal 变成起点。每条路线都能生成你的行程。','route.days':'{n} 天','route.best':'最佳月份','route.basedOn':'来自 Journal','route.cta':'按此路线生成行程','route.prefill':'路线、天数和节奏已预填，生成前可修改。','route.noAi':'路线可直接阅读；配置 Key 后可生成行程。','route.editorNote':'编辑路线，不是旅行者实录。','route.journalLink':'阅读完整 Journal','route.inlineCta':'把这条路线变成逐日行程','route.noFavorites':'不设收藏夹；如需保留，请保存行程本身。','route.estimateNote':'路线费用为编辑估算，不是旅行者账单。','route.from':'来自《{route}》',
+  'case.title':'两条路线，算给你看','case.sub':'带费用估算的编辑示例 —— 不是用户故事。','case.badge':'编辑示例','case.perPerson':'每人，不含国际机票','case.assumption':'按双人同住、中档选择估算。','case.total':'估算合计','case.disclaimer':'仅为估算，无实时价格，无联盟链接。','case.noUserStory':'这不是旅行者实录或真实账单。','case.accommodation':'住宿','case.food':'餐饮','case.local':'市内交通与门票','case.rail':'城际铁路 / 通票','case.insurance':'保险与杂项','case.car':'4WD 租车（2 人分摊）','case.fuel':'油费（2 人分摊）','case.activities':'门票与活动'
+});
+I18N.en['ai.system'] = 'You are the TerraPortal itinerary editor for {destination}. When the traveller asks for a plan, return one valid JSON object and nothing else with keys: type:"itinerary",title,destination,destinationId,summary,whyThisPlan:[string],budget:{currency,low,high,estimate:true,basis,includes:[string],excludes:[string]},days:[{day,base,theme,blocks:[{slot,title,detail,transport:{mode,minutes,note}}],meals:[{suggestion,budget:{amount,currency,estimate:true}}],dailyBudget:{amount,currency,estimate:true},bookAhead:[{item,when}],backup}],sources:[{label,type,updatedAt,appliesTo}],disclaimer. Never invent experiences, receipts or live prices. Mark all costs estimate:true. No booking or affiliate links. Do not decide visa eligibility. Keep travel time realistic and include whyThisPlan and backups. Ask at most three short plain-text questions if days, budget or travellers are missing. Reply in English unless the traveller writes Chinese. For non-planning questions answer conversationally, not JSON.';
+I18N.zh['ai.system'] = '你是 TerraPortal 的行程编辑，旅行者在浏览 {destination}。当旅行者要求规划行程时，只返回一个合法 JSON 对象，不要输出其他内容。字段：type:"itinerary",title,destination,destinationId,summary,whyThisPlan:[string],budget:{currency,low,high,estimate:true,basis,includes:[string],excludes:[string]},days:[{day,base,theme,blocks:[{slot,title,detail,transport:{mode,minutes,note}}],meals:[{suggestion,budget:{amount,currency,estimate:true}}],dailyBudget:{amount,currency,estimate:true},bookAhead:[{item,when}],backup}],sources:[{label,type,updatedAt,appliesTo}],disclaimer。不得编造经历、账单或实时价格；所有费用 estimate:true；不提供预订或联盟链接；不判断签证资格；计入交通时间并给出 whyThisPlan 和备选方案。缺少天数、预算或同行人时，先用纯文本问最多三个简短问题。默认中文，用户用英文时用英文。非规划请求正常对话，不返回 JSON。';
+
+Object.assign(I18N.en, {
+  'ai.streaming':'Please wait for the current response or stop it first.',
+  'plan.view.destinations':'Destinations','plan.view.places':'All attractions',
+  'places.sub':'Browse the full place catalogue by name, country or type. Pick one to seed the AI planner.','places.heroNote':'The full place catalogue: {n} attractions across every destination.',
+  'places.searchLabel':'Search','places.search':'Search an attraction or country','places.allCats':'All types','places.allCountries':'All countries','places.count':'{n} attractions','places.more':'Show {n} more','places.reset':'Reset filters',
+  'places.emptyTitle':'No attraction matches these filters.','places.emptyBody':'Try another name, country or type.','places.plan':'Plan around this','places.map':'Open map',
+  'places.note':'All {n} attractions in the place catalogue. Names and images are editorial; verify opening hours and access locally.',
+  'plan.mustSee':'Must-see','plan.clearPlace':'Clear',
+  'nav.plan':'Plan','tab.plan':'Plan','menu.plan':'Plan my trip','plan.generateFull':'Generate structured itinerary','plan.brief':'Trip brief','plan.editBrief':'Edit brief','plan.hideBrief':'Hide brief','plan.destination':'Destination','plan.month':'Month','plan.exactDays':'Exact days','plan.travellers':'Travellers','plan.adults':'Adults','plan.children':'Children','plan.pace':'Pace','plan.paceRelaxed':'Relaxed','plan.paceBalanced':'Balanced','plan.paceFull':'Full','plan.passportOptional':'Passport (optional, not saved)','plan.missingBrief':'Choose a destination and 1–30 days.','plan.readyBrief':'Ready. Nothing is sent until you choose Generate.','plan.generatedAt':'Generated {time}','plan.aiGenerated':'AI-generated · Verify before travel','plan.assumptions':'Assumptions','plan.dayByDay':'Day by day','plan.beforeGo':'Before you go','plan.sourcesVerify':'Sources & verification','plan.addActivity':'Add activity','plan.addNote':'Add note','plan.moveUp':'Move up','plan.moveDown':'Move down','plan.deleteDay':'Delete day','plan.deleteConfirm':'Delete this day? The remaining days will be renumbered.','plan.startOver':'Start over','plan.more':'More','plan.openSaved':'Saved itineraries','plan.open':'Open','plan.rename':'Rename','plan.delete':'Delete','plan.noSaved':'No saved itinerary documents in this browser.','plan.saveError':'Couldn’t save in this browser. Copy Markdown before closing.','plan.copyError':'Copy failed. Select the itinerary text and copy it manually.','plan.ready':'Itinerary ready','plan.stop':'Stop','plan.structuring':'Understanding constraints, arranging days and transit, then checking structure and estimates.','plan.parseError':'Couldn’t structure this response. Your previous itinerary and edits are unchanged.','plan.retry':'Retry','plan.unsavedTitle':'Unsaved changes','plan.unsavedBody':'Save this itinerary before continuing?','plan.discard':'Discard','plan.cancel':'Cancel','plan.shareOptions':'Share options','plan.includeBudget':'Include budget','plan.includeNotes':'Include notes','plan.includeDates':'Include exact dates','plan.shareNow':'Share text','plan.copyFull':'Copy full itinerary','plan.close':'Close','plan.budgetPerDay':'USD per person per day, excluding international transport','plan.localOnly':'Stored only in this browser. No account or sync.','plan.generatedLanguage':'Generated in English','plan.activity':'Activity','plan.location':'Location','plan.description':'Description','plan.time':'Time','plan.cost':'Cost estimate','plan.mode':'Transport mode','plan.duration':'Minutes','plan.type':'Type','plan.typeSight':'Sight','plan.typeFood':'Food','plan.typeTransport':'Transport','plan.typeStay':'Stay','plan.typeFree':'Free time','plan.typeNote':'Note','plan.unpriced':'{n} items unpriced','plan.noDays':'No days yet.','plan.deleteDocument':'Delete this saved itinerary? This does not affect any destination, route or editorial example.',
+  'plan.heroTitle':'Where to next?','filter.exactDays':'Exact days (optional)','filter.sort':'Sort','filter.recommended':'Recommended','filter.budgetLow':'Budget: low to high','filter.tripLength':'Trip length','filter.monthBest':'Best months','filter.dailyBudget':'Daily local budget','filter.recommendedDays':'Recommended days','filter.sources':'{n} source notes','filter.relaxMonth':'Relax month','filter.selectOneMore':'Select one more','compare.back':'Back to results','compare.plan':'Plan this destination','compare.swipe':'Swipe or use arrow keys to compare','compare.exactTotal':'Estimated total for selected days','compare.addDays':'Add exact days','compare.season':'Selected-month season','compare.pace':'Travel pace','compare.notFor':'May not suit','compare.costBasis':'Cost basis','compare.transportHigh':'High','compare.transportMedium':'Medium','compare.transportLimited':'Limited',
+  'source.details':'Details','source.hideDetails':'Hide details','source.verifiedAt':'Link checked {date}','source.officialChannel':'Use official channels for current requirements.','source.reviewPolicy':'How we review information','source.reviewPolicyBody':'Official sources come first. Costs are estimates unless evidence supports a recorded-spend label. AI output is always marked for verification.','source.updatesPolicy':'Updates & corrections','source.updatesBody':'Content compiled 2026-11 is our editorial date. A verified link separately shows its 2026-11-21 link-check date. Neither is a live information timestamp.','source.report':'Report an issue','source.copyRef':'Copy record reference','source.copiedRef':'Record reference copied','source.examplesPolicy':'Editorial examples, not user testimonials','source.examplesBody':'No usernames, avatars, ratings or claims of personal testing. Without receipt evidence, every cost remains an estimate.','source.weatherCredit':'Weather data by Open-Meteo · CC BY 4.0 attribution','source.weatherNote':'Forecast is fetched only when requested. Source link checked 2026-11-21.',
+  'journal.routes':'Routes','journal.cases':'Trip reports','journal.all':'All','journal.readRoute':'Read route','journal.readCase':'Read trip report','journal.generateCase':'Generate a trip based on this case','case.travelMonth':'Travel month not recorded','case.travellers':'2 adults','case.pace':'Balanced pace','case.pitfalls':'What to avoid','case.whatWorked':'What worked','case.whatChange':'What to change','case.fxNote':'CNY reference uses an illustrative 1 USD ≈ 7.1 CNY, not a live exchange rate.'
+});
+Object.assign(I18N.zh, {
+  'ai.streaming':'请等待当前回复完成，或先停止生成。',
+  'plan.view.destinations':'目的地决策','plan.view.places':'全部景点',
+  'places.sub':'按名称、国家或类型检索全部景点；选中一个即可带入 AI 规划。','places.heroNote':'完整景点库：{n} 个景点，覆盖全部目的地。',
+  'places.searchLabel':'搜索','places.search':'搜索景点或国家','places.allCats':'全部类型','places.allCountries':'全部国家','places.count':'{n} 个景点','places.more':'再显示 {n} 个','places.reset':'清除筛选',
+  'places.emptyTitle':'没有符合条件的景点','places.emptyBody':'换个关键词、国家或类型试试。','places.plan':'用这个景点规划','places.map':'查看地图',
+  'places.note':'景点库共 {n} 个景点。名称与图片来自编辑资料，开放时间与交通请在出行前核实。',
+  'plan.mustSee':'必看景点','plan.clearPlace':'清除',
+  'nav.plan':'规划','tab.plan':'规划','menu.plan':'规划我的旅行','plan.generateFull':'生成结构化行程','plan.brief':'旅行条件','plan.editBrief':'修改条件','plan.hideBrief':'收起条件','plan.destination':'目的地','plan.month':'月份','plan.exactDays':'精确天数','plan.travellers':'同行人','plan.adults':'成人','plan.children':'儿童','plan.pace':'节奏','plan.paceRelaxed':'轻松','plan.paceBalanced':'适中','plan.paceFull':'充实','plan.passportOptional':'护照（可选，不保存）','plan.missingBrief':'请选择目的地并填写 1–30 天。','plan.readyBrief':'已就绪；只有点击生成后才会发送请求。','plan.generatedAt':'生成于 {time}','plan.aiGenerated':'AI 生成 · 出行前请核实','plan.assumptions':'假设条件','plan.dayByDay':'逐日行程','plan.beforeGo':'预约与准备','plan.sourcesVerify':'来源与待核实事项','plan.addActivity':'添加活动','plan.addNote':'添加备注','plan.moveUp':'上移','plan.moveDown':'下移','plan.deleteDay':'删除这一天','plan.deleteConfirm':'确定删除这一天？其余天数会自动重新编号。','plan.startOver':'重新开始','plan.more':'更多','plan.openSaved':'已保存行程','plan.open':'打开','plan.rename':'重命名','plan.delete':'删除','plan.noSaved':'此浏览器中还没有已保存的行程文档。','plan.saveError':'无法保存到此浏览器，关闭前请复制 Markdown。','plan.copyError':'复制失败，请手动选择行程文本复制。','plan.ready':'行程已生成','plan.stop':'停止','plan.structuring':'正在理解条件、安排逐日路线与交通，并整理结构和费用估算。','plan.parseError':'无法整理为结构化行程；旧行程与编辑内容均未改变。','plan.retry':'重试','plan.unsavedTitle':'有未保存修改','plan.unsavedBody':'继续之前要保存当前行程吗？','plan.discard':'放弃修改','plan.cancel':'取消','plan.shareOptions':'分享选项','plan.includeBudget':'包含预算','plan.includeNotes':'包含备注','plan.includeDates':'包含精确日期','plan.shareNow':'分享文本','plan.copyFull':'复制完整行程','plan.close':'关闭','plan.budgetPerDay':'每人每天美元，不含国际往返交通','plan.localOnly':'仅保存在此浏览器，无账号或同步。','plan.generatedLanguage':'此行程由英文生成','plan.activity':'活动','plan.location':'地点','plan.description':'说明','plan.time':'时间','plan.cost':'费用估算','plan.mode':'交通方式','plan.duration':'分钟','plan.type':'类型','plan.typeSight':'景点','plan.typeFood':'餐饮','plan.typeTransport':'交通','plan.typeStay':'住宿','plan.typeFree':'自由时间','plan.typeNote':'备注','plan.unpriced':'{n} 项未估价','plan.noDays':'还没有逐日安排。','plan.deleteDocument':'确定删除这份已保存行程？不会影响目的地、路线或编辑案例。',
+  'plan.heroTitle':'下一站，去哪里？','filter.exactDays':'精确天数（可选）','filter.sort':'排序','filter.recommended':'编辑推荐','filter.budgetLow':'预算从低到高','filter.tripLength':'旅行天数','filter.monthBest':'最佳月份','filter.dailyBudget':'每日当地预算','filter.recommendedDays':'建议天数','filter.sources':'{n} 个来源说明','filter.relaxMonth':'放宽月份','filter.selectOneMore':'再选 1 个','compare.back':'返回结果','compare.plan':'规划此地行程','compare.swipe':'左右滑动或用方向键对比','compare.exactTotal':'所选天数估算总价','compare.addDays':'填写精确天数','compare.season':'所选月份季节','compare.pace':'旅行节奏','compare.notFor':'可能不适合','compare.costBasis':'费用口径','compare.transportHigh':'高','compare.transportMedium':'中','compare.transportLimited':'有限',
+  'source.details':'查看来源','source.hideDetails':'收起来源','source.verifiedAt':'链接核验 {date}','source.officialChannel':'当前要求请以官方渠道为准。','source.reviewPolicy':'我们如何核验信息','source.reviewPolicyBody':'官方来源优先；没有凭证支持时，费用只标估算；AI 内容始终提示出行前核实。','source.updatesPolicy':'更新与纠错','source.updatesBody':'2026-11 是编辑内容整理日期；已核验链接另标 2026-11-21 链接核验日期。两者都不是实时信息时间戳。','source.report':'报告信息问题','source.copyRef':'复制信息编号','source.copiedRef':'信息编号已复制','source.examplesPolicy':'编辑案例，而非用户证言','source.examplesBody':'不使用用户名、头像、评分或亲身实测说法。没有账单凭证时，所有费用均为估算。','source.weatherCredit':'天气数据来自 Open-Meteo · 按 CC BY 4.0 署名','source.weatherNote':'仅在主动请求时获取预报；来源链接核验于 2026-11-21。',
+  'journal.routes':'主题路线','journal.cases':'编辑案例','journal.all':'全部','journal.readRoute':'阅读路线','journal.readCase':'查看完整案例','journal.generateCase':'按此案例生成行程','case.travelMonth':'出行月份未记录','case.travellers':'2 位成人','case.pace':'节奏适中','case.pitfalls':'避坑提醒','case.whatWorked':'有效做法','case.whatChange':'可以调整','case.fxNote':'人民币仅按示例 1 美元 ≈ 7.1 元换算，不是实时汇率。'
+});
+
+const DEST_FILTERS = {
+  japan:{bestMonths:[3,4,11],budgetTiers:['mid','premium'],budgetPerDay:{low:100,high:170},days:['week','twoWeeks'],interests:['city','heritage','nature','food'],companions:['solo','couple','friends','family','parents'],transport:5,bestFor:{en:'First rail trip, food, cities',zh:'首次铁路旅行、美食、城市'}},
+  france:{bestMonths:[5,6,9,10],budgetTiers:['mid','premium'],budgetPerDay:{low:130,high:215},days:['week','twoWeeks'],interests:['city','heritage','food'],companions:['solo','couple','friends','parents'],transport:4,bestFor:{en:'Museums, food, city time',zh:'博物馆、美食、城市漫游'}},
+  iceland:{bestMonths:[1,2,3,6,7,8,9,10,11,12],budgetTiers:['premium'],budgetPerDay:{low:180,high:290},days:['week','twoWeeks'],interests:['nature','polar'],companions:['solo','couple','friends'],transport:2,bestFor:{en:'Aurora, road trips, big landscapes',zh:'极光、自驾、大开大合的地貌'}},
+  egypt:{bestMonths:[1,2,3,4,10,11,12],budgetTiers:['value'],budgetPerDay:{low:60,high:120},days:['week','twoWeeks'],interests:['heritage','nature'],companions:['couple','friends','family'],transport:3,bestFor:{en:'Monuments, value, winter sun',zh:'古迹、高性价比、冬季阳光'}},
+  italy:{bestMonths:[4,5,6,9,10],budgetTiers:['mid','premium'],budgetPerDay:{low:120,high:205},days:['week','twoWeeks'],interests:['city','heritage','food'],companions:['solo','couple','friends','family','parents'],transport:5,bestFor:{en:'Art, food, fast trains',zh:'艺术、美食、高铁'}},
+  greece:{bestMonths:[5,6,9,10],budgetTiers:['mid','premium'],budgetPerDay:{low:95,high:175},days:['week','twoWeeks'],interests:['island','heritage'],companions:['couple','friends','family'],transport:4,bestFor:{en:'Island ferries, ancient sites',zh:'跳岛轮渡、古代遗址'}},
+  norway:{bestMonths:[2,3,4,6,7,8],budgetTiers:['mid','premium'],budgetPerDay:{low:140,high:230},days:['week'],interests:['polar','nature','mountain'],companions:['solo','couple','friends'],transport:3,bestFor:{en:'Fjords, aurora, scenic drives',zh:'峡湾、极光、景观公路'}},
+  peru:{bestMonths:[5,6,7,8,9],budgetTiers:['value','mid'],budgetPerDay:{low:50,high:110},days:['twoWeeks','long'],interests:['mountain','heritage'],companions:['solo','friends'],transport:3,bestFor:{en:'Andes, Inca sites, altitude treks',zh:'安第斯、印加遗址、高原徒步'}},
+  vietnam:{bestMonths:[1,2,3,4,5,6,7,8,10,11,12],budgetTiers:['value'],budgetPerDay:{low:35,high:80},days:['twoWeeks','long'],interests:['city','nature','food'],companions:['solo','couple','friends','family'],transport:4,bestFor:{en:'Street food, value, long routes',zh:'街头美食、高性价比、长线旅行'}},
+  tanzania:{bestMonths:[6,7,8,9,10],budgetTiers:['premium','luxury'],budgetPerDay:{low:200,high:450},days:['twoWeeks','long'],interests:['wildlife','island','mountain'],companions:['couple','friends'],transport:2,bestFor:{en:'Safari, migration, Zanzibar',zh:'游猎、角马迁徙、桑给巴尔'}},
+  morocco:{bestMonths:[3,4,5,9,10,11],budgetTiers:['value','mid'],budgetPerDay:{low:45,high:100},days:['week','twoWeeks'],interests:['heritage','nature','city','food'],companions:['solo','couple','friends','family'],transport:3,bestFor:{en:'Medinas, Sahara, Atlas',zh:'老城、撒哈拉、阿特拉斯山'}},
+  newzealand:{bestMonths:[1,2,3,6,7,8,12],budgetTiers:['mid','premium'],budgetPerDay:{low:120,high:210},days:['twoWeeks','long'],interests:['mountain','nature'],companions:['couple','friends','family'],transport:2,bestFor:{en:'Road trips, Great Walks, dark skies',zh:'自驾、著名步道、暗夜星空'}}
+};
+const DECISION_IDS = Object.keys(DEST_FILTERS);
+const MONTH_PICKS = {1:['iceland','egypt','newzealand','vietnam'],2:['iceland','norway','egypt','newzealand'],3:['japan','iceland','morocco','vietnam'],4:['japan','italy','egypt','vietnam'],5:['france','italy','greece','peru'],6:['iceland','norway','italy','tanzania'],7:['iceland','norway','peru','tanzania'],8:['iceland','norway','tanzania','newzealand'],9:['italy','greece','iceland','morocco'],10:['france','egypt','morocco','vietnam'],11:['japan','egypt','morocco','vietnam'],12:['iceland','egypt','newzealand','vietnam']};
+const MONTH_NAMES = {en:['January','February','March','April','May','June','July','August','September','October','November','December'],zh:['1 月','2 月','3 月','4 月','5 月','6 月','7 月','8 月','9 月','10 月','11 月','12 月']};
+const decisionState = {month:new Date().getMonth()+1,budget:'',days:'',exactDays:'',sort:'recommended',interests:new Set(),companions:new Set(),compare:new Set(),showCompare:false,onlyDiff:false,passport:''};
+const planState = {view:'destinations'};
+const placeState = {q:'',cat:'',region:'',limit:36};
+
+const SOURCE_REGISTRY = {
+  visa_jp:{label:{en:'MOFA Japan (visa-exempt list)',zh:'日本外务省（免签名单）'},url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  visa_eu:{label:{en:'European Commission — Schengen visa policy',zh:'欧盟委员会——申根签证政策'},url:'https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  visa_eg:{label:{en:'Egyptian embassy / consulate',zh:'埃及驻当地使领馆'},url:null,type:'official',linkVerified:false,verifiedAt:null},
+  visa_pe:{label:{en:'Peru National Migration Authority (Migraciones)',zh:'秘鲁国家移民局（Migraciones）'},url:'https://www.gob.pe/migraciones',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  visa_vn:{label:{en:'Vietnam e-visa portal',zh:'越南电子签门户'},url:'https://evisa.gov.vn',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  visa_tz:{label:{en:'Tanzania Immigration Department',zh:'坦桑尼亚移民局'},url:'https://www.immigration.go.tz',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  visa_ma:{label:{en:'Morocco Ministry of Foreign Affairs',zh:'摩洛哥外交部'},url:null,type:'official',linkVerified:false,verifiedAt:null},
+  visa_nz:{label:{en:'Immigration New Zealand (NZeTA)',zh:'新西兰移民局（NZeTA）'},url:'https://www.immigration.govt.nz/nzeta',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  safety_cn:{label:{en:'China Consular Service',zh:'中国领事服务网'},url:'https://cs.mfa.gov.cn',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  safety_us:{label:{en:'US State Department travel advisories',zh:'美国国务院旅行建议'},url:'https://travel.state.gov/en/international-travel/travel-advisories.html',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  safety_uk:{label:{en:'UK FCDO travel advice',zh:'英国 FCDO 旅行建议'},url:'https://www.gov.uk/foreign-travel-advice',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  safety_ca:{label:{en:'Government of Canada travel advice',zh:'加拿大政府旅行建议'},url:'https://travel.gc.ca/travelling/advisories',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  safety_au:{label:{en:'Smartraveller (Australia)',zh:'Smartraveller（澳大利亚）'},url:null,type:'official',linkVerified:false,verifiedAt:null},
+  budget_editorial:{label:{en:'TerraPortal editorial estimate',zh:'TerraPortal 编辑估算'},url:null,type:'editorial',linkVerified:false,verifiedAt:null},
+  weather_openmeteo:{label:{en:'Open-Meteo',zh:'Open-Meteo'},url:'https://open-meteo.com',type:'live',linkVerified:true,verifiedAt:'2026-11-21'},
+  roads_is:{label:{en:'Iceland Road Administration',zh:'冰岛道路管理局'},url:null,type:'official',linkVerified:false,verifiedAt:null},
+  meteo_is:{label:{en:'Iceland Met Office (vedur.is)',zh:'冰岛气象局（vedur.is）'},url:'https://www.vedur.is',type:'official',linkVerified:true,verifiedAt:'2026-11-21'},
+  fx_live:{label:{en:'Live exchange rates',zh:'实时汇率'},url:null,type:'missing',linkVerified:false,verifiedAt:null}
+};
+const DEST_VISA_SOURCE = {japan:'visa_jp',france:'visa_eu',iceland:'visa_eu',egypt:'visa_eg',italy:'visa_eu',greece:'visa_eu',norway:'visa_eu',peru:'visa_pe',vietnam:'visa_vn',tanzania:'visa_tz',morocco:'visa_ma',newzealand:'visa_nz'};
+const DEST_INFO = {};
+DECISION_IDS.forEach(id => {
+  const schengen = ['france','iceland','italy','greece','norway'].includes(id);
+  const notes = {
+    japan:{en:'Visa-exempt entry depends on passport. Check Japan’s official list and the Japanese embassy or consulate for your passport.',zh:'免签入境取决于护照国籍。请核对日本官方免签名单，并以日本驻当地使领馆要求为准。'},
+    egypt:{en:'Visa on arrival is one common route. Eligibility and fees vary by passport; confirm with the Egyptian embassy or consulate. Fee not verified.',zh:'落地签是常见方式之一；适用条件与费用因护照而异，请以埃及驻当地使领馆为准。具体费用尚未核验。'},
+    peru:{en:'Entry rules depend on passport. Confirm with Migraciones and the Peruvian consulate before travel.',zh:'入境规则取决于护照国籍，出行前请向秘鲁移民局及驻当地使领馆确认。'},
+    vietnam:{en:'Vietnam offers an official e-visa channel. Eligibility and permitted stay depend on passport; confirm before applying.',zh:'越南提供官方电子签渠道。适用资格与停留期限取决于护照，申请前请确认。'},
+    tanzania:{en:'Confirm visa requirements with Tanzania Immigration and the nearest embassy. Do not rely on third-party eligibility summaries.',zh:'请向坦桑尼亚移民局及就近使领馆确认签证要求，不要依赖第三方资格摘要。'},
+    morocco:{en:'Confirm entry requirements with the Moroccan embassy or consulate. The official link is not shown until verified.',zh:'请向摩洛哥驻当地使领馆确认入境要求。官方链接核验前不予展示。'},
+    newzealand:{en:'Most travellers need an NZeTA or a visa. Requirements vary by passport; check Immigration New Zealand.',zh:'多数旅客需要 NZeTA 或签证，要求因护照而异，请核对新西兰移民局。'}
+  };
+  DEST_INFO[id] = {
+    visa:DEST_VISA_SOURCE[id],safety:['safety_cn','safety_us','safety_uk','safety_ca','safety_au'],budget:'budget_editorial',
+    updated:'2026-11',nextReview:'2027-02',
+    nationalityNote:notes[id] || (schengen ? {en:'Schengen short-stay rules apply (90/180). Whether you need a visa depends on your passport; check the official source and destination embassy.',zh:'适用申根短期停留规则（90/180）。是否需要签证取决于护照国籍，请核对官方来源及目的地使领馆。'} : {en:'Entry requirements depend on passport. Check the official source and destination embassy before travel.',zh:'入境要求取决于护照国籍，出行前请核对官方来源及目的地使领馆。'})
+  };
+});
+Object.keys(DEST).forEach(id => {
+  if (DEST_INFO[id]) return;
+  DEST_INFO[id] = {
+    visa:null,safety:['safety_cn','safety_us','safety_uk','safety_ca','safety_au'],budget:'budget_editorial',
+    updated:'2026-11',nextReview:'2027-02',
+    nationalityNote:{en:'Entry requirements depend on passport. Check the official source and destination embassy before travel.',zh:'入境要求取决于护照国籍，出行前请核对官方来源及目的地使领馆。'}
+  };
+});
+const sourceState = {destination:'japan',passport:''};
+const PASSPORTS = [{id:'cn',en:'Mainland China',zh:'中国大陆',source:'safety_cn'},{id:'hk',en:'Hong Kong SAR',zh:'中国香港',source:'safety_cn'},{id:'mo',en:'Macao SAR',zh:'中国澳门',source:'safety_cn'},{id:'tw',en:'Taiwan',zh:'中国台湾',source:'safety_cn'},{id:'us',en:'United States',zh:'美国',source:'safety_us'},{id:'uk',en:'United Kingdom',zh:'英国',source:'safety_uk'},{id:'ca',en:'Canada',zh:'加拿大',source:'safety_ca'},{id:'au',en:'Australia',zh:'澳大利亚',source:'safety_au'},{id:'schengen',en:'Schengen country',zh:'申根区国家',source:'safety_uk'},{id:'other',en:'Other',zh:'其他',source:'safety_cn'}];
+
+const ROUTE_CARDS = [
+  {id:'route-japan7',journalId:'japan7',destinationId:'japan',days:7,title:{en:'Seven days in Japan, by rail',zh:'日本七日，靠铁路'},kicker:{en:'Itinerary',zh:'路线'},budget:{low:950,high:1540,note:{en:'Total per person',zh:'每人全程'}},bestMonths:{en:'Mar–Apr · Nov',zh:'3–4 月 · 11 月'},tags:{en:['Rail','Cities','Food'],zh:['铁路','城市','美食']},summary:{en:'Tokyo → Hakone/Kawaguchiko → Kyoto → Nara/Osaka day trip → Tokyo.',zh:'东京 → 箱根/河口湖 → 京都 → 奈良/大阪当日往返 → 东京。'},prefillEn:'Using the “Seven days in Japan, by rail” route, build a 7-day day-by-day plan for 2 adults: Tokyo 3 days → Hakone/Kawaguchiko 1 day → Kyoto 2 days → Nara/Osaka day trip. Mid-range budget, excluding international flights; mark daily estimates and what to book ahead.',prefillZh:'按《日本七日，靠铁路》的路线，为 2 位成人生成 7 天逐日行程：东京 3 天 → 箱根/河口湖 1 天 → 京都 2 天 → 奈良/大阪当日往返 1 天。中档预算、不含国际机票，标注每日估算与需提前预约的项目。'},
+  {id:'route-aurora',journalId:'aurora',destinationId:'iceland',days:5,title:{en:'Chasing the aurora is arithmetic, not luck',zh:'追极光是算术题，不是运气'},kicker:{en:'Field guide',zh:'观测指南'},budget:{low:180,high:290,note:{en:'Per day; car hire extra',zh:'每日；租车另计'}},bestMonths:{en:'Sep–Mar',zh:'9–3 月'},tags:{en:['Aurora','Self-drive','Weather'],zh:['极光','自驾','天气']},summary:{en:'Reykjavík → Golden Circle → Vík → Jökulsárlón → back (5 nights).',zh:'雷克雅未克 → 黄金圈 → 维克 → 杰古沙龙 → 返回（5 晚）。'},prefillEn:'Using the aurora field guide, build a 5-night south-coast Iceland route for 2 adults: Reykjavík → Golden Circle → Vík → Jökulsárlón → back. Give a backup viewing spot each night and the cloud/Kp check steps; mid-range estimate.',prefillZh:'按《追极光是算术题，不是运气》的观测方法，为 2 位成人生成 5 晚冰岛南岸极光路线：雷克雅未克 → 黄金圈 → 维克 → 杰古沙龙 → 返回。每晚给出备选观测点与查云量/Kp 的步骤，预算按中档估算。'},
+  {id:'route-parisquiet',journalId:'parisquiet',destinationId:'france',days:4,title:{en:'Paris is not crowded — six blocks are',zh:'巴黎不挤，挤的是那六个街区'},kicker:{en:'City',zh:'城市'},budget:{low:130,high:215,note:{en:'Per day',zh:'每日'}},bestMonths:{en:'May–Jun · Sep–Oct',zh:'5–6 月 · 9–10 月'},tags:{en:['Museums','Timing','Food'],zh:['博物馆','时间策略','美食']},summary:{en:'First-slot Louvre → Sainte-Chapelle at 09:00 or after 16:00 → dinner in the 10e/11e/20e.',zh:'卢浮宫首场 → 圣礼拜堂 09:00 或 16:00 后 → 10/11/20 区晚餐。'},prefillEn:'Using the Paris timing strategy, build 4 days in Paris: first-slot Louvre, Sainte-Chapelle at 09:00 or after 16:00, dinner in the 10th/11th/20th. Include walking/Métro time and what to book.',prefillZh:'按《巴黎不挤，挤的是那六个街区》的时间策略，生成 4 天巴黎行程：卢浮宫首场、圣礼拜堂 09:00 或 16:00 后、10/11/20 区晚餐。每天标注步行/地铁时间与预约项。'},
+  {id:'route-icelandpack',journalId:'icelandpack',destinationId:'iceland',days:5,title:{en:'What to actually pack for Iceland in winter',zh:'冰岛冬季到底该带什么'},kicker:{en:'Practical',zh:'实用'},budget:{low:1040,high:1800,note:{en:'Per person, 2 sharing',zh:'每人，2 人分摊'}},bestMonths:{en:'Sep–Mar',zh:'9–3 月'},tags:{en:['Winter','Gear','Self-drive'],zh:['冬季','装备','自驾']},summary:{en:'Winter south coast with a daily gear and road check (5 nights).',zh:'冬季南岸 5 晚，每天检查装备与路况。'},prefillEn:'Using the Iceland winter packing guide, build a 5-night winter south-coast plan with a daily gear check and a pre-trip shopping list. Budget assumes a car shared by 2.',prefillZh:'按《冰岛冬季到底该带什么》的装备清单，生成 5 晚冬季南岸行程，并输出每日穿着/装备检查表和出发前采购清单。预算按 2 人分摊租车估算。'},
+  {id:'route-egyptfirst',journalId:'egyptfirst',destinationId:'egypt',days:8,title:{en:'Egypt for first-timers',zh:'埃及新手攻略'},kicker:{en:'Heritage',zh:'古迹'},budget:{low:60,high:120,note:{en:'Per day',zh:'每日'}},bestMonths:{en:'Oct–Apr',zh:'10–4 月'},tags:{en:['Monuments','Heat','Value'],zh:['古迹','高温','性价比']},summary:{en:'Cairo → Luxor → Aswan/Abu Simbel, with midday indoors (editorial route).',zh:'开罗 → 卢克索 → 阿斯旺/阿布辛贝，中午避开户外（编辑路线）。'},prefillEn:'Using the Egypt first-timer notes, build 8 days: Cairo → Luxor → Aswan/Abu Simbel, avoiding 12:00–15:00 outdoors, with Cairo Pass and sleeper-train bookings. Mid-range estimate.',prefillZh:'按《埃及新手攻略》的节奏，生成 8 天埃及行程：开罗 → 卢克索 → 阿斯旺/阿布辛贝，避开 12:00–15:00 户外，标注 Cairo Pass 与卧铺火车预约。预算按中档估算。'}
+];
+const EDITORIAL_CASES = [
+  {routeId:'route-japan7',title:{en:'Seven days in Japan, by rail',zh:'日本七日铁路线'},intro:{en:'For two adults on a first rail-focused trip. Balanced pace; Mar–Apr or Nov.',zh:'适合首次去日本、以铁路为主的 2 位成人。节奏适中；建议 3–4 月或 11 月。'},outline:{en:['Tokyo — land, check in, get a Suica','Tokyo — Asakusa/Ueno, Shibuya after dark','Hakone/Kawaguchiko — Fuji, with a weather backup','Kyoto — shinkansen, Gion walk','Kyoto — dawn temples, Nishiki Market','Nara/Osaka — day trip, keep the Kyoto base','Tokyo — return with airport buffer'],zh:['东京 — 落地、入住、办 Suica','东京 — 浅草/上野，入夜后涩谷','箱根/河口湖 — 富士山与天气备选','京都 — 新干线、祇园散步','京都 — 清晨寺院、锦市场','奈良/大阪 — 当日往返，不搬家','东京 — 预留新干线与机场时间']},budget:[['case.accommodation','US$360–570'],['case.food','US$210–315'],['case.local','US$140–245'],['case.rail','US$200–330'],['case.insurance','US$40–80']],total:'US$950–1,540',note:{en:'7 days · 6 nights · double share. Rail fares and entry rules must be checked; no bookings or price checks were made.',zh:'7 天 6 晚 · 双人同住。铁路票价与入场规则需核验；未实际预订或核价。'}},
+  {routeId:'route-aurora',title:{en:'Five nights on Iceland’s south coast',zh:'冰岛南岸 5 晚追极光'},intro:{en:'For two adults comfortable with winter driving and changing plans. Sep–Mar.',zh:'适合能接受冬季自驾与临时改道的 2 位成人。建议 9–3 月。'},outline:{en:['Reykjavík — collect car, supplies, cloud check','Selfoss/Hella — Golden Circle in daylight','Vík — waterfalls and black-sand beach safety','Jökulsárlón — continue only if roads allow','Reykjavík — return, pool, car drop and airport buffer'],zh:['雷克雅未克 — 取车、补给、查云量','塞尔福斯/赫拉 — 白天走黄金圈','维克 — 瀑布与黑沙滩安全','杰古沙龙 — 仅在路况允许时继续','雷克雅未克 — 返回、泳池、还车与机场缓冲']},budget:[['case.car','US$200–350'],['case.fuel','US$75–125'],['case.accommodation','US$375–625'],['case.food','US$250–400'],['case.activities','US$80–180'],['case.insurance','US$60–120']],total:'US$1,040–1,800',note:{en:'5 nights · double share · car and fuel split by 2. Optional gear rental is excluded. Aurora is never guaranteed.',zh:'5 晚 · 双人同住 · 租车与油费 2 人分摊。可选装备租赁未计入；极光不保证可见。'}}
+];
+
+function destinationName(id) { return DEST[id] ? DEST[id].name[LANG] : id; }
+function estimateBadge() { return '<span class="estimate-badge">' + t('plan.estimate') + '</span>'; }
+function formatUsd(n) { return 'US$' + Number(n).toLocaleString(LANG === 'zh' ? 'zh-CN' : 'en-GB'); }
+function sourceLink(id) {
+  const s = SOURCE_REGISTRY[id];
+  if (!s) return '<span class="source-missing">' + escapeHtml(t('source.missing')) + '</span>';
+  if (s.type === 'editorial') return '<span>' + escapeHtml(t('source.estimate')) + ' · ' + escapeHtml(t('source.budgetBasis')) + '</span>';
+  if (s.linkVerified && s.url) {
+    return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('source.view')) + '</a>'
+      + ' <span>· ' + escapeHtml(t('source.verifiedAt', { date:s.verifiedAt })) + '</span>';
+  }
+  return '<span class="source-missing">' + escapeHtml(t('source.missing')) + ' · ' + escapeHtml(t('source.officialChannel')) + '</span>';
+}
+function sourceMeta(ids, recordId) {
+  const list = [...new Set(ids.filter(id => SOURCE_REGISTRY[id]))];
+  const rows = list.map(id => {
+    const s = SOURCE_REGISTRY[id];
+    return '<li><strong>' + escapeHtml(s.label[LANG]) + '</strong><br>'
+      + escapeHtml(t('source.' + (s.type === 'live' ? 'live' : s.type === 'editorial' ? 'estimate' : 'official')))
+      + ' · ' + sourceLink(id) + '</li>';
+  }).join('');
+  return '<details class="source-details"><summary>' + escapeHtml(t('source.updated', { date:'2026-11' })) + ' · '
+    + escapeHtml(t('filter.sources', { n:list.length })) + ' · ' + escapeHtml(t('source.details')) + '</summary>'
+    + '<div class="source-meta"><p>' + escapeHtml(t('source.review', { date:'2027-02' })) + '</p><ul>' + rows + '</ul>'
+    + '<button class="btn btn--ghost" type="button" data-copy-ref="' + escapeHtml(recordId || 'terraportal') + '">' + escapeHtml(t('source.copyRef')) + '</button></div></details>';
+}
+function decisionMatch(id) {
+  const d = DEST_FILTERS[id], reasons = [];
+  let score = 0, matches = true;
+  if (decisionState.month) {
+    if (d.bestMonths.includes(decisionState.month)) { score++; reasons.push(t('filter.chip.month')); }
+    else matches = false;
+  }
+  if (decisionState.budget) {
+    if (d.budgetTiers.includes(decisionState.budget)) { score++; reasons.push(t('filter.chip.budget')); }
+    else matches = false;
+  }
+  if (decisionState.days) {
+    if (d.days.includes(decisionState.days)) { score++; reasons.push(t('filter.chip.days')); }
+    else matches = false;
+  }
+  if (decisionState.interests.size) {
+    const hit = [...decisionState.interests].filter(x => d.interests.includes(x));
+    if (hit.length) { score += hit.length; reasons.push(hit.slice(0,2).map(x => t('filter.interest.' + x)).join(' · ')); }
+    else matches = false;
+  }
+  if (decisionState.companions.size) {
+    const hit = [...decisionState.companions].filter(x => d.companions.includes(x));
+    if (hit.length) { score++; reasons.push(t('filter.chip.companion')); }
+    else matches = false;
+  }
+  return { matches, score, reasons:reasons.slice(0,2) };
+}
+function decisionResults() {
+  const list = DECISION_IDS.map(id => ({ id, match:decisionMatch(id) })).filter(x => x.match.matches);
+  if (decisionState.sort === 'budget') list.sort((a,b) => DEST_FILTERS[a.id].budgetPerDay.low - DEST_FILTERS[b.id].budgetPerDay.low || DECISION_IDS.indexOf(a.id) - DECISION_IDS.indexOf(b.id));
+  else if (decisionState.sort === 'days') list.sort((a,b) => DEST_FILTERS[a.id].days.length - DEST_FILTERS[b.id].days.length || DECISION_IDS.indexOf(a.id) - DECISION_IDS.indexOf(b.id));
+  else list.sort((a,b) => b.match.score - a.match.score || DECISION_IDS.indexOf(a.id) - DECISION_IDS.indexOf(b.id));
+  return list;
+}
+function monthOptions(value) {
+  return '<option value="0"' + (!value ? ' selected' : '') + '>' + escapeHtml(t('filter.monthAny')) + '</option>'
+    + MONTH_NAMES[LANG].map((m,i) => '<option value="' + (i+1) + '"' + (value === i+1 ? ' selected' : '') + '>' + escapeHtml(m) + '</option>').join('');
+}
+function choiceOptions(kind, value) {
+  const keys = kind === 'budget' ? ['value','mid','premium','luxury'] : ['weekend','week','twoWeeks','long'];
+  return '<option value="">' + escapeHtml(t(kind === 'budget' ? 'filter.budgetAny' : 'filter.daysAny')) + '</option>'
+    + keys.map(k => '<option value="' + k + '"' + (value === k ? ' selected' : '') + '>' + escapeHtml(t('filter.' + kind + '.' + k)) + '</option>').join('');
+}
+function filterChips(kind, values) {
+  const keys = kind === 'interests' ? ['city','heritage','nature','island','mountain','wildlife','polar','food'] : ['solo','couple','friends','family','parents','accessible'];
+  return '<div class="filter-chips" role="group" aria-label="' + escapeHtml(t(kind === 'interests' ? 'filter.interest' : 'filter.companion')) + '">'
+    + keys.map(k => '<button class="filter-chip" type="button" data-filter-kind="' + kind + '" data-filter-value="' + k + '" aria-pressed="' + values.has(k) + '">' + escapeHtml(t('filter.' + (kind === 'interests' ? 'interest.' : 'companion.') + k)) + '</button>').join('') + '</div>';
+}
+function activeFilterHtml() {
+  const chips = [];
+  if (decisionState.month) chips.push(['month', MONTH_NAMES[LANG][decisionState.month-1]]);
+  if (decisionState.budget) chips.push(['budget', t('filter.budget.' + decisionState.budget)]);
+  if (decisionState.days) chips.push(['days', t('filter.days.' + decisionState.days)]);
+  decisionState.interests.forEach(x => chips.push(['interest:' + x, t('filter.interest.' + x)]));
+  decisionState.companions.forEach(x => chips.push(['companion:' + x, t('filter.companion.' + x)]));
+  if (!chips.length) return '';
+  return '<div class="active-filters" aria-label="Active filters">' + chips.map(c => '<button type="button" data-clear-filter="' + c[0] + '">' + escapeHtml(c[1]) + ' ×</button>').join('') + '</div>';
+}
+function resultCard(id, match) {
+  const d = DEST[id], f = DEST_FILTERS[id], compared = decisionState.compare.has(id);
+  const src = ASSET[d.hero] || '';
+  const days = f.days.map(x => t('filter.days.' + x)).join(' / ');
+  const months = d.facts[LANG][0] ? d.facts[LANG][0][1] : '—';
+  return '<article class="decision-card' + (compared ? ' is-compared' : '') + '">'
+    + '<div class="result-card-media"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(d.name[LANG]) + '" loading="lazy"></div>'
+    + '<div class="card-top"><div><h5>' + escapeHtml(d.name[LANG]) + '</h5><p class="region">' + escapeHtml(d.region[LANG]) + '</p></div></div>'
+    + '<p class="reason"><strong>' + escapeHtml(LANG === 'zh' ? '匹配点' : 'Matches') + ':</strong> ' + escapeHtml(match.reasons.length ? match.reasons.join(' · ') : f.bestFor[LANG]) + '</p>'
+    + '<div class="card-facts"><div><span>' + escapeHtml(t('filter.recommendedDays')) + '</span><b>' + escapeHtml(days) + '</b></div><div><span>' + escapeHtml(t('filter.dailyBudget')) + '</span><b>' + formatUsd(f.budgetPerDay.low) + '–' + formatUsd(f.budgetPerDay.high) + ' ' + estimateBadge() + '</b></div></div>'
+    + '<p class="source-line">' + escapeHtml(t('filter.monthBest')) + ': ' + escapeHtml(months) + '</p>'
+    + '<div class="decision-tags">' + f.interests.slice(0,3).map(x => '<span>' + escapeHtml(t('filter.interest.' + x)) + '</span>').join('') + '</div>'
+    + sourceMeta([DEST_INFO[id].visa,'budget_editorial'], 'destination:' + id)
+    + '<div class="card-bottom"><button class="btn" type="button" data-explore-dest="' + id + '">' + escapeHtml(t('compare.visit')) + '</button>'
+    + '<button class="btn ' + (compared ? 'btn--primary' : '') + '" type="button" data-compare-dest="' + id + '" aria-pressed="' + compared + '">' + escapeHtml(t(compared ? 'compare.added' : 'compare.add')) + '</button></div></article>';
+}
+function fmtCount(n) { return Number(n).toLocaleString(LANG === 'zh' ? 'zh-CN' : 'en-GB'); }
+function destinationOptions(value) {
+  const groups = {};
+  Object.keys(DEST).forEach(id => {
+    const d = DEST[id];
+    if (!d || !d.name) return;
+    const key = d.region ? d.region[LANG] : (LANG === 'zh' ? '其他' : 'Other');
+    (groups[key] = groups[key] || []).push(id);
+  });
+  const cmp = (a,b) => String(a).localeCompare(String(b), LANG === 'zh' ? 'zh-CN' : 'en');
+  const options = Object.keys(groups).sort(cmp).map(group => '<optgroup label="' + escapeHtml(group) + '">'
+    + groups[group].sort(cmp).map(id => '<option value="' + id + '"' + (id === value ? ' selected' : '') + '>' + escapeHtml(destinationName(id)) + '</option>').join('')
+    + '</optgroup>').join('');
+  return options || '<option value="' + escapeHtml(value || '') + '" selected>' + escapeHtml(destinationName(value || '')) + '</option>';
+}
+function filteredPlaces() {
+  const q = placeState.q.trim().toLowerCase();
+  return PLACES.filter(p => {
+    if (placeState.cat && p.cat !== placeState.cat) return false;
+    if (placeState.region && p.region !== placeState.region) return false;
+    if (!q) return true;
+    const d = DEST[p.region];
+    return [p.name.en,p.name.zh,p.blurb.en,p.blurb.zh,p.tip.en,p.tip.zh,d ? d.name.en : '',d ? d.name.zh : ''].join(' ').toLowerCase().includes(q);
+  });
+}
+function placeCardHtml(p) {
+  const d = DEST[p.region], cat = CATS[p.cat] || CATS.city;
+  const media = (p.nophoto || !ASSET[p.img])
+    ? '<div class="no-photo">' + escapeHtml(p.name[LANG]) + '</div>'
+    : '<img src="' + escapeHtml(ASSET[p.img]) + '" alt="' + escapeHtml(p.name[LANG]) + '" loading="lazy">';
+  return '<article class="place-card"><div class="place-media">' + media
+    + '<span class="place-badge" style="--pin:' + cat.color + '">' + escapeHtml(cat[LANG]) + '</span></div>'
+    + '<h5>' + escapeHtml(p.name[LANG]) + '</h5>'
+    + '<p class="place-country">' + escapeHtml(d ? d.name[LANG] : p.region) + ' · ' + escapeHtml(p.months[LANG]) + '</p>'
+    + '<p class="place-blurb">' + escapeHtml(p.blurb[LANG]) + '</p>'
+    + '<div class="place-actions"><button class="btn btn--primary" type="button" data-place-plan="' + p.id + '">' + escapeHtml(t('places.plan')) + '</button><button class="btn" type="button" data-place-explore="' + p.region + '">' + escapeHtml(t('places.map')) + '</button></div></article>';
+}
+function placesGridHtml(list) {
+  if (!list.length) return '<div class="empty-state places-empty"><h5>' + escapeHtml(t('places.emptyTitle')) + '</h5><p>' + escapeHtml(t('places.emptyBody')) + '</p><button class="btn" type="button" data-places-reset>' + escapeHtml(t('places.reset')) + '</button></div>';
+  return list.slice(0, placeState.limit).map(placeCardHtml).join('');
+}
+function placesMoreHtml(list) {
+  const remaining = list.length - placeState.limit;
+  if (remaining <= 0) return '';
+  return '<button class="btn places-more" id="places-more" type="button">' + escapeHtml(t('places.more',{n:fmtCount(Math.min(36,remaining))})) + '</button>';
+}
+function placesBrowserHtml() {
+  const list = filteredPlaces();
+  const total = PLACES.length;
+  const groups = {};
+  PLACES.forEach(p => {
+    const d = DEST[p.region];
+    const group = d && d.region ? d.region[LANG] : (LANG === 'zh' ? '其他' : 'Other');
+    (groups[group] = groups[group] || new Set()).add(p.region);
+  });
+  const cmp = (a,b) => String(a).localeCompare(String(b), LANG === 'zh' ? 'zh-CN' : 'en');
+  const regionOptions = '<option value="">' + escapeHtml(t('places.allCountries')) + '</option>' + Object.keys(groups).sort(cmp).map(group => '<optgroup label="' + escapeHtml(group) + '">'
+    + [...groups[group]].sort((a,b) => cmp(destinationName(a),destinationName(b))).map(id => '<option value="' + id + '"' + (id === placeState.region ? ' selected' : '') + '>' + escapeHtml(destinationName(id)) + '</option>').join('')
+    + '</optgroup>').join('');
+  const catButtons = '<button class="filter-chip" type="button" data-place-cat="" aria-pressed="' + (placeState.cat === '') + '">' + escapeHtml(t('places.allCats')) + '</button>'
+    + Object.keys(CATS).map(key => '<button class="filter-chip" type="button" data-place-cat="' + key + '" aria-pressed="' + (placeState.cat === key) + '">' + escapeHtml(CATS[key][LANG]) + '</button>').join('');
+  return '<section class="places-browser">'
+    + '<div class="places-toolbar"><label class="places-field places-search"><span>' + escapeHtml(t('places.searchLabel')) + '</span><input id="place-search" type="search" autocomplete="off" placeholder="' + escapeHtml(t('places.search')) + '" value="' + escapeHtml(placeState.q) + '"></label>'
+    + '<label class="places-field"><span>' + escapeHtml(t('plan.destination')) + '</span><select id="place-region">' + regionOptions + '</select></label>'
+    + '<button class="btn btn--ghost places-reset" type="button" data-places-reset>' + escapeHtml(t('places.reset')) + '</button></div>'
+    + '<div class="places-catbar filter-chips" role="group" aria-label="' + escapeHtml(t('places.allCats')) + '">' + catButtons + '</div>'
+    + '<p class="places-count" id="places-count" aria-live="polite">' + escapeHtml(t('places.count',{n:fmtCount(list.length)})) + '</p>'
+    + '<div class="places-grid" id="places-grid">' + placesGridHtml(list) + '</div>'
+    + '<div class="places-more-wrap" id="places-more-wrap">' + placesMoreHtml(list) + '</div>'
+    + '<p class="source-line">' + escapeHtml(t('places.note',{n:fmtCount(total)})) + '</p></section>';
+}
+function resetPlaceFilters() {
+  placeState.q = ''; placeState.cat = ''; placeState.region = ''; placeState.limit = 36;
+  renderPlan(planState.view === 'places' ? '#place-search' : null);
+}
+function refreshPlaces() {
+  const list = filteredPlaces();
+  const grid = $('places-grid');
+  if (grid) grid.innerHTML = placesGridHtml(list);
+  const count = $('places-count');
+  if (count) count.textContent = t('places.count',{n:fmtCount(list.length)});
+  const more = $('places-more-wrap');
+  if (more) more.innerHTML = placesMoreHtml(list);
+  document.querySelectorAll('[data-place-cat]').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.placeCat || '') === placeState.cat)));
+  const region = $('place-region');
+  if (region) region.value = placeState.region;
+}
+function compareValue(row, id) {
+  const d = DEST[id], f = DEST_FILTERS[id];
+  if (row === 'bestFor') return f.bestFor[LANG];
+  if (row === 'notFor') return '—';
+  if (row === 'months') return d.facts[LANG][0] ? d.facts[LANG][0][1] : '—';
+  if (row === 'season') return decisionState.month ? (f.bestMonths.includes(decisionState.month) ? t('filter.chip.month') : t('source.notLive')) : '—';
+  if (row === 'days') return f.days.map(x => t('filter.days.' + x)).join(' / ');
+  if (row === 'pace') return f.days.includes('long') || f.days.includes('twoWeeks') ? t('plan.paceRelaxed') : t('plan.paceBalanced');
+  if (row === 'budget') return formatUsd(f.budgetPerDay.low) + '–' + formatUsd(f.budgetPerDay.high) + ' ' + t('plan.estimate');
+  if (row === 'total') return decisionState.exactDays ? formatUsd(f.budgetPerDay.low * decisionState.exactDays) + '–' + formatUsd(f.budgetPerDay.high * decisionState.exactDays) + ' ' + t('plan.estimate') : t('compare.addDays');
+  if (row === 'costBasis') return t('plan.budgetPerDay');
+  if (row === 'transport') return t(f.transport >= 4 ? 'compare.transportHigh' : f.transport === 3 ? 'compare.transportMedium' : 'compare.transportLimited') + ' · ' + t('compare.transportNote');
+  if (row === 'visa') return DEST_INFO[id].nationalityNote[LANG] + ' ' + t('source.noNationalityData');
+  if (row === 'safety') return t('source.safetyNote');
+  if (row === 'currency') return d.meta.currency[LANG];
+  if (row === 'lang') return d.meta.lang[LANG];
+  if (row === 'updated') return t('source.updated', { date:DEST_INFO[id].updated });
+  return '—';
+}
+const COMPARE_ROW_KEYS = {bestFor:'compare.field.bestFor',notFor:'compare.notFor',months:'compare.field.months',season:'compare.season',days:'filter.recommendedDays',pace:'compare.pace',budget:'compare.field.budget',total:'compare.exactTotal',costBasis:'compare.costBasis',transport:'compare.field.transport',visa:'compare.field.visa',safety:'compare.field.safety',currency:'compare.field.currency',lang:'compare.field.lang',updated:'compare.field.updated'};
+function comparePanelHtml() {
+  const ids = [...decisionState.compare];
+  if (!decisionState.showCompare || ids.length < 2) return '';
+  const rows = ['bestFor','notFor','months','season','days','pace','budget','total','costBasis','transport','visa','safety','currency','lang','updated'];
+  const visible = rows.filter(row => !decisionState.onlyDiff || new Set(ids.map(id => compareValue(row,id))).size > 1);
+  return '<section class="compare-panel" aria-label="' + escapeHtml(t('compare.title')) + '"><div class="diff-only"><label><input type="checkbox" id="compare-diff" ' + (decisionState.onlyDiff ? 'checked' : '') + '> ' + escapeHtml(t('compare.onlyDiff')) + '</label></div>'
+    + '<p class="compare-hint">' + escapeHtml(t('compare.swipe')) + '</p><div class="compare-scroll" tabindex="0"><table class="compare-table"><thead><tr><th scope="col">' + escapeHtml(t('compare.title')) + '</th>'
+    + ids.map(id => '<th scope="col">' + escapeHtml(destinationName(id)) + '<br><button class="btn btn--ghost" type="button" data-compare-dest="' + id + '">' + escapeHtml(t('compare.remove')) + '</button></th>').join('') + '</tr></thead><tbody>'
+    + visible.map(row => '<tr><th scope="row">' + escapeHtml(t(COMPARE_ROW_KEYS[row])) + '</th>' + ids.map(id => '<td>' + escapeHtml(compareValue(row,id)) + (row === 'budget' || row === 'total' ? ' ' + estimateBadge() : '') + '</td>').join('') + '</tr>').join('')
+    + '<tr><th scope="row">' + escapeHtml(t('compare.sources')) + '</th>' + ids.map(id => '<td>' + sourceMeta([DEST_INFO[id].visa,'budget_editorial'], 'compare:' + id) + '<br><button class="btn btn--primary" type="button" data-plan-dest="' + id + '">' + escapeHtml(t('compare.plan')) + '</button></td>').join('') + '</tr>'
+    + '</tbody></table></div><p class="compare-hint">' + escapeHtml(t('compare.note')) + '</p></section>';
+}
+function renderPlan(focusSelector) {
+  const box = $('decision-studio');
+  if (!box) return;
+  const results = decisionResults();
+  const selected = [...decisionState.compare];
+  const monthPicks = decisionState.month ? (MONTH_PICKS[decisionState.month] || []) : [];
+  const isPlaces = planState.view === 'places';
+  const viewbar = '<div class="plan-viewbar" role="tablist" aria-label="TerraPortal Plan">'
+    + '<button class="plan-viewtab" type="button" role="tab" data-plan-view="destinations" aria-selected="' + (!isPlaces) + '">' + escapeHtml(t('plan.view.destinations')) + '</button>'
+    + '<button class="plan-viewtab" type="button" role="tab" data-plan-view="places" aria-selected="' + isPlaces + '">' + escapeHtml(t('plan.view.places')) + ' <small>' + fmtCount(PLACES.length) + '</small></button></div>';
+  const hero = '<div class="upgrade-hero"><div><div class="eyebrow">TerraPortal · Plan</div><h3>' + escapeHtml(t('plan.heroTitle')) + '</h3><p>' + escapeHtml(t(isPlaces ? 'places.sub' : 'filter.sub')) + '</p></div><div class="hero-note">'
+    + (isPlaces ? '<p>' + escapeHtml(t('places.heroNote',{n:fmtCount(PLACES.length)})) + '</p>' : estimateBadge() + '<p>' + escapeHtml(t('plan.budgetPerDay')) + '. ' + escapeHtml(t('filter.note')) + '</p>') + '</div></div>';
+  box.innerHTML = hero + viewbar + (isPlaces ? placesBrowserHtml() : '<div class="plan-layout"><aside class="plan-sidebar"><form class="decision-form" id="decision-form"><div class="decision-field"><label for="filter-month">' + escapeHtml(t('filter.month')) + '</label><select id="filter-month" data-decision="month">' + monthOptions(decisionState.month) + '</select></div>'
+    + '<div class="decision-field"><label for="filter-budget">' + escapeHtml(t('filter.budget')) + '</label><select id="filter-budget" data-decision="budget">' + choiceOptions('budget',decisionState.budget) + '</select></div>'
+    + '<div class="decision-field"><label for="filter-days">' + escapeHtml(t('filter.days')) + '</label><select id="filter-days" data-decision="days">' + choiceOptions('days',decisionState.days) + '</select></div>'
+    + '<fieldset class="decision-field"><legend>' + escapeHtml(t('filter.interest')) + '</legend>' + filterChips('interests',decisionState.interests) + '</fieldset>'
+    + '<fieldset class="decision-field"><legend>' + escapeHtml(t('filter.companion')) + '</legend>' + filterChips('companions',decisionState.companions) + '</fieldset>'
+    + '<div class="decision-field"><label for="filter-exact-days">' + escapeHtml(t('filter.exactDays')) + '</label><input id="filter-exact-days" data-decision="exactDays" type="number" min="1" max="30" value="' + (decisionState.exactDays || '') + '"></div>'
+    + '<button class="btn btn--ghost" type="button" id="filter-reset">' + escapeHtml(t('filter.reset')) + '</button></form><p class="source-line">' + escapeHtml(t('plan.localOnly')) + '</p></aside>'
+    + '<div class="plan-results">' + activeFilterHtml() + '<div class="plan-toolbar"><div class="decision-summary" aria-live="polite"><strong>' + results.length + '</strong><span>' + escapeHtml(t('filter.results',{n:results.length})) + '</span></div><div class="spacer"></div><label>' + escapeHtml(t('filter.sort')) + ' <select id="filter-sort"><option value="recommended">' + escapeHtml(t('filter.recommended')) + '</option><option value="budget"' + (decisionState.sort === 'budget' ? ' selected' : '') + '>' + escapeHtml(t('filter.budgetLow')) + '</option><option value="days"' + (decisionState.sort === 'days' ? ' selected' : '') + '>' + escapeHtml(t('filter.tripLength')) + '</option></select></label></div>'
+    + (monthPicks.length ? '<p class="source-line">' + escapeHtml(t('picks.note')) + ' · ' + monthPicks.map(destinationName).join(' · ') + '</p>' : '')
+    + (results.length ? '<div class="decision-grid">' + results.map(x => resultCard(x.id,x.match)).join('') + '</div>' : '<div class="empty-state"><h5>' + escapeHtml(t('filter.none')) + '</h5><p>' + escapeHtml(t('filter.noneHint')) + '</p><button class="btn" type="button" id="relax-month">' + escapeHtml(t('filter.relaxMonth')) + '</button> <button class="btn btn--primary" type="button" id="clear-filters">' + escapeHtml(t('filter.clear')) + '</button></div>')
+    + '</div></div>'
+    + '<div class="compare-tray"' + (selected.length ? '' : ' hidden') + '><div class="compare-picks">' + selected.map(id => '<button class="btn" type="button" data-compare-dest="' + id + '" aria-label="' + escapeHtml(destinationName(id) + ' · ' + t('compare.remove')) + '">' + escapeHtml(destinationName(id)) + ' ×</button>').join('') + '</div><span>' + escapeHtml(t('compare.tray',{n:selected.length})) + '</span><button class="btn btn--ghost" type="button" id="compare-clear">' + escapeHtml(t('compare.clear')) + '</button><button class="btn btn--primary" type="button" id="compare-open" ' + (selected.length < 2 ? 'disabled title="' + escapeHtml(t('filter.selectOneMore')) + '"' : '') + '>' + escapeHtml(t(decisionState.showCompare ? 'compare.close' : 'compare.open')) + '</button></div>'
+    + comparePanelHtml() + sourceCenterHtml());
+  const sort = $('filter-sort'); if (sort) sort.value = decisionState.sort;
+  if (focusSelector) { const el = box.querySelector(focusSelector); if (el) el.focus(); }
+}
+function passportOptions(value) {
+  return '<option value="">' + escapeHtml(t('source.passportAny')) + '</option>' + PASSPORTS.map(p => '<option value="' + p.id + '"' + (value === p.id ? ' selected' : '') + '>' + escapeHtml(p[LANG]) + '</option>').join('');
+}
+function sourceCenterHtml() {
+  const id = sourceState.destination, info = DEST_INFO[id];
+  const passport = PASSPORTS.find(p => p.id === sourceState.passport);
+  const safetySource = passport ? passport.source : '';
+  return '<section class="source-center"><div class="section-heading"><div><div class="eyebrow">Sources</div><h4>' + escapeHtml(t('source.title')) + '</h4></div><p>' + escapeHtml(t('source.sub')) + '</p></div>'
+    + '<div class="source-controls"><label>' + escapeHtml(t('source.destination')) + '<select id="source-destination">' + DECISION_IDS.map(x => '<option value="' + x + '"' + (x === id ? ' selected' : '') + '>' + escapeHtml(destinationName(x)) + '</option>').join('') + '</select></label><label>' + escapeHtml(t('source.passport')) + '<select id="source-passport">' + passportOptions(sourceState.passport) + '</select></label></div>'
+    + '<p class="source-line">' + escapeHtml(passport ? t('source.visaScope') + ' ' + t('source.noNationalityData') : t('source.nationalityPrompt')) + '</p>'
+    + '<div class="source-cards"><article class="source-card"><span class="eyebrow">' + escapeHtml(t('source.visa')) + '</span><h5>' + escapeHtml(SOURCE_REGISTRY[info.visa].label[LANG]) + '</h5><p>' + escapeHtml(info.nationalityNote[LANG]) + '</p><p>' + escapeHtml(t('source.notDecision')) + '</p><div class="source-meta">' + sourceLink(info.visa) + '<br>' + escapeHtml(t('source.updated',{date:info.updated})) + ' · ' + escapeHtml(t('source.review',{date:info.nextReview})) + '</div></article>'
+    + '<article class="source-card"><span class="eyebrow">' + escapeHtml(t('source.budget')) + '</span><h5>' + formatUsd(DEST_FILTERS[id].budgetPerDay.low) + '–' + formatUsd(DEST_FILTERS[id].budgetPerDay.high) + ' ' + estimateBadge() + '</h5><p>' + escapeHtml(t('source.budgetBasis')) + '</p><p>' + escapeHtml(t('plan.budgetPerDay')) + '</p><div class="source-meta">' + escapeHtml(t('source.updated',{date:info.updated})) + '<br>' + escapeHtml(t('source.fx')) + '</div></article>'
+    + '<article class="source-card"><span class="eyebrow">' + escapeHtml(t('source.safety')) + '</span><h5>' + escapeHtml(passport ? SOURCE_REGISTRY[safetySource].label[LANG] : t('source.general')) + '</h5><p>' + escapeHtml(t('source.safetyNote')) + '</p><p>' + escapeHtml(t('source.notLive')) + '</p><div class="source-meta">' + (safetySource ? sourceLink(safetySource) : escapeHtml(t('source.nationalityPrompt'))) + '<br>' + escapeHtml(t('source.review',{date:info.nextReview})) + '</div></article></div></section>';
+}
+const journalState = { view:'routes', selected:'japan7' };
+function routeJournal(route) { return JOURNAL.find(a => a.id === route.journalId); }
+function safeJournalBlocks(article) {
+  return renderBlocks(article.body[LANG]).replace(/Check vedur\.is and road\.is every morning\./g,'Check the official weather and road channels every morning.').replace(/每天早上查 vedur\.is 和 road\.is。/g,'每天早上查询官方天气与路况渠道。');
+}
+function renderRoutesAndCases() {
+  const bar = $('journal-viewbar'), list = $('jr-list'), read = $('jr-read');
+  if (!bar || !list || !read) return;
+  bar.innerHTML = '<div class="filter-chips" role="tablist" aria-label="Journal views"><button class="filter-chip" role="tab" type="button" data-journal-view="routes" aria-selected="' + (journalState.view === 'routes') + '">' + escapeHtml(t('journal.routes')) + '</button><button class="filter-chip" role="tab" type="button" data-journal-view="cases" aria-selected="' + (journalState.view === 'cases') + '">' + escapeHtml(t('journal.cases')) + '</button></div>';
+  if (journalState.view === 'cases') {
+    if (!EDITORIAL_CASES.some(c => c.routeId === journalState.selected)) journalState.selected = EDITORIAL_CASES[0].routeId;
+    list.innerHTML = EDITORIAL_CASES.map(c => { const r = ROUTE_CARDS.find(x => x.id === c.routeId); return '<button class="jr-pick' + (journalState.selected === c.routeId ? ' is-on' : '') + '" type="button" data-case-id="' + c.routeId + '"><span class="editorial-label">' + escapeHtml(t('case.badge')) + ' · ' + escapeHtml(t('plan.estimate')) + '</span><div class="ttl">' + escapeHtml(c.title[LANG]) + '</div><div class="meta">' + escapeHtml(destinationName(r.destinationId)) + ' · ' + escapeHtml(t('case.travellers')) + '</div><small>' + escapeHtml(c.total) + ' · ' + escapeHtml(t('case.perPerson')) + '</small></button>'; }).join('');
+    const c = EDITORIAL_CASES.find(x => x.routeId === journalState.selected), r = ROUTE_CARDS.find(x => x.id === c.routeId);
+    read.innerHTML = '<span class="editorial-label">' + escapeHtml(t('case.badge')) + ' · ' + escapeHtml(t('plan.estimate')) + '</span><h3>' + escapeHtml(c.title[LANG]) + '</h3><p class="lede">' + escapeHtml(c.intro[LANG]) + '</p><p class="source-line">' + escapeHtml(t('case.travelMonth')) + ' · ' + escapeHtml(t('case.travellers')) + ' · ' + escapeHtml(t('case.pace')) + '<br>' + escapeHtml(t('case.noUserStory')) + '</p><button class="btn btn--primary" type="button" data-route-plan="' + r.id + '" data-source-type="case">' + escapeHtml(t('journal.generateCase')) + '</button><h4>' + escapeHtml(t('plan.dayByDay')) + '</h4><ol class="day-outline">' + c.outline[LANG].map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ol><h4>' + escapeHtml(t('case.total')) + ' ' + estimateBadge() + '</h4><dl class="budget-list">' + c.budget.map(x => '<div><dt>' + escapeHtml(t(x[0])) + '</dt><dd>' + escapeHtml(x[1]) + '</dd></div>').join('') + '<div class="total"><dt>' + escapeHtml(t('case.total')) + '</dt><dd>' + escapeHtml(c.total) + '</dd></div></dl><p class="estimate-note">' + escapeHtml(c.note[LANG]) + ' ' + escapeHtml(t('case.perPerson')) + '. ' + escapeHtml(t('case.fxNote')) + '</p><h4>' + escapeHtml(t('case.pitfalls')) + '</h4><p>' + escapeHtml(r.destinationId === 'japan' ? (LANG === 'zh' ? '七天不要再加广岛和金泽；大件行李座位与铁路规则需提前核对。' : 'Do not add Hiroshima and Kanazawa to seven days; check oversized-luggage seats and rail rules in advance.') : (LANG === 'zh' ? '不要只看 Kp；每天先查官方天气与路况，路况不允许就放弃东行。' : 'Do not chase Kp alone; check official weather and roads daily and abandon the eastbound leg when conditions require.')) + '</p>' + sourceMeta([DEST_INFO[r.destinationId].visa,'budget_editorial'], 'case:' + c.routeId);
+  } else {
+    if (!ROUTE_CARDS.some(r => r.id === journalState.selected)) journalState.selected = ROUTE_CARDS[0].id;
+    list.innerHTML = ROUTE_CARDS.map(r => '<button class="jr-pick' + (journalState.selected === r.id ? ' is-on' : '') + '" type="button" data-route-id="' + r.id + '"><div class="kick">' + escapeHtml(r.kicker[LANG]) + ' · ' + escapeHtml(destinationName(r.destinationId)) + '</div><div class="ttl">' + escapeHtml(r.title[LANG]) + '</div><div class="meta">' + escapeHtml(t('route.days',{n:r.days})) + ' · ' + escapeHtml(r.bestMonths[LANG]) + '</div><small>' + escapeHtml(r.summary[LANG]) + '</small></button>').join('');
+    const r = ROUTE_CARDS.find(x => x.id === journalState.selected), a = routeJournal(r), guideOnly = r.id === 'route-icelandpack';
+    read.innerHTML = '<div class="kick">' + escapeHtml(r.kicker[LANG]) + ' · ' + escapeHtml(destinationName(r.destinationId)) + '</div><h3>' + escapeHtml(r.title[LANG]) + '</h3><p class="lede">' + escapeHtml(r.summary[LANG]) + '</p><div class="route-meta"><span>' + escapeHtml(t('route.days',{n:r.days})) + '</span><span>' + escapeHtml(r.bestMonths[LANG]) + '</span><span>' + formatUsd(r.budget.low) + '–' + formatUsd(r.budget.high) + ' · ' + escapeHtml(r.budget.note[LANG]) + '</span><span>' + escapeHtml(t('plan.estimate')) + '</span></div>'
+      + (guideOnly ? '<p class="source-line">' + escapeHtml(t('route.editorNote')) + '</p>' : '<button class="btn btn--primary" type="button" data-route-plan="' + r.id + '" data-source-type="route">' + escapeHtml(t('route.cta')) + '</button>')
+      + '<p class="estimate-note">' + escapeHtml(t('route.estimateNote')) + '</p>' + (a ? safeJournalBlocks(a) : '') + sourceMeta([DEST_INFO[r.destinationId].visa,'budget_editorial'], 'route:' + r.id);
+  }
+  read.scrollTop = 0;
+}
+function openRoutePlanner(routeId, sourceType) {
+  abortStream();
+  const r = ROUTE_CARDS.find(x => x.id === routeId);
+  if (!r) return;
+  trip.brief.destinationId = r.destinationId;
+  trip.brief.days = r.days;
+  trip.brief.month = decisionState.month || null;
+  trip.source = { type:sourceType || 'route', id:routeId };
+  aiInput.value = LANG === 'zh' ? r.prefillZh : r.prefillEn;
+  closeSheet();
+  openAi(undefined,r.destinationId);
+  renderBrief();
+  autoGrow();
+  toast(t('route.prefill'));
+}
+
+const ITINERARY_STORE = 'tp.itineraries.v1';
+const trip = {
+  current:null,dirty:false,view:'chat',briefOpen:false,more:false,generating:false,error:'',storageError:'',
+  brief:{destinationId:'japan',days:7,month:new Date().getMonth()+1,adults:2,children:0,pace:'balanced',interests:[],passport:'',mustSee:[]},
+  source:{type:'chat',id:null},pendingUnsaved:null
+};
+function localId(prefix) { return (prefix || 'tp') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+function cloneJson(value) { return JSON.parse(JSON.stringify(value)); }
+function numberOrNull(value) { if (value === null || value === undefined || value === '') return null; const n = typeof value === 'number' ? value : Number(value); return Number.isFinite(n) ? n : null; }
+function textArray(value) { return Array.isArray(value) ? value.filter(x => typeof x === 'string') : []; }
+function extractItineraryJson(raw) {
+  let text = String(raw || '').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  const start = text.indexOf('{'), end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new Error('No JSON object');
+  return JSON.parse(text.slice(start,end+1));
+}
+function normalizeItinerary(raw) {
+  const data = extractItineraryJson(raw);
+  if (!Array.isArray(data.days) || !data.days.length || data.days.length !== Number(trip.brief.days)) throw new Error('Day count mismatch');
+  const now = new Date().toISOString();
+  const checklist = [];
+  const days = data.days.map((d,i) => {
+    if (Number(d.day) !== i + 1) throw new Error('Days are not continuous');
+    const blocks = Array.isArray(d.blocks) ? d.blocks : [];
+    const items = blocks.map((b,j) => ({
+      id:localId('item'),startTime:typeof b.startTime === 'string' ? b.startTime : (typeof b.slot === 'string' ? b.slot : null),endTime:null,
+      type:['sight','food','transport','stay','free-time','note'].includes(b.type) ? b.type : 'sight',
+      title:String(b.title || '—'),location:b.location ? String(b.location) : null,description:b.detail ? String(b.detail) : (b.description ? String(b.description) : null),
+      transport:{mode:b.transport && b.transport.mode ? String(b.transport.mode) : null,durationMinutes:b.transport ? numberOrNull(b.transport.minutes || b.transport.durationMinutes) : null,details:b.transport && b.transport.note ? String(b.transport.note) : null},
+      cost:{amount:b.cost ? numberOrNull(b.cost.amount) : null,currency:b.cost && b.cost.currency ? String(b.cost.currency) : 'USD',kind:'estimate'},
+      reservation:{required:!!(b.reservation && b.reservation.required),note:b.reservation && b.reservation.note ? String(b.reservation.note) : null,sourceId:null}
+    }));
+    (Array.isArray(d.meals) ? d.meals : []).forEach(m => items.push({id:localId('item'),startTime:null,endTime:null,type:'food',title:String(m.suggestion || 'Meal'),location:null,description:null,transport:{mode:null,durationMinutes:null,details:null},cost:{amount:m.budget ? numberOrNull(m.budget.amount) : null,currency:m.budget && m.budget.currency ? String(m.budget.currency) : 'USD',kind:'estimate'},reservation:{required:false,note:null,sourceId:null}}));
+    (Array.isArray(d.bookAhead) ? d.bookAhead : []).forEach(b => checklist.push({title:String(b.item || b.title || 'Check before travel'),due:b.when ? String(b.when) : null,sourceId:null}));
+    return {day:i+1,date:d.date || null,title:String(d.theme || d.title || 'Day ' + (i+1)),base:String(d.base || ''),rationale:d.rationale ? String(d.rationale) : '',backup:d.backup ? String(d.backup) : '',budgetEstimate:{amount:d.dailyBudget ? numberOrNull(d.dailyBudget.amount) : null,currency:d.dailyBudget && d.dailyBudget.currency ? String(d.dailyBudget.currency) : 'USD',kind:'estimate'},items};
+  });
+  const brief = {destinationIds:[trip.brief.destinationId],month:trip.brief.month,startDate:null,endDate:null,days:Number(trip.brief.days),travellers:{adults:Number(trip.brief.adults)||1,children:Number(trip.brief.children)||0},budget:{amount:null,currency:'USD',scope:'daily',per:'person'},pace:trip.brief.pace,interests:[...trip.brief.interests],mustSee:[...(trip.brief.mustSee || [])]};
+  const assumptions = textArray(data.assumptions);
+  if (!trip.brief.month) assumptions.push(LANG === 'zh' ? '未提供确切日期，按所选月份的一般季节安排。' : 'No exact dates; sequencing uses general seasonality for the selected month.');
+  if (!trip.brief.passport) assumptions.push(LANG === 'zh' ? '未提供护照信息；签证仅保留官方核验提醒。' : 'No passport selected; entry guidance remains an official-source reminder.');
+  return {schemaVersion:1,id:localId('itinerary'),title:String(data.title || destinationName(trip.brief.destinationId) + ' · ' + trip.brief.days + ' days'),language:LANG,status:'draft',createdAt:now,updatedAt:now,generatedAt:now,source:{type:trip.source.type,id:trip.source.id},brief,summary:String(data.summary || ''),rationale:textArray(data.whyThisPlan || data.rationale),assumptions,days,checklist,budget:{currency:data.budget && data.budget.currency ? String(data.budget.currency) : 'USD',low:data.budget ? numberOrNull(data.budget.low) : null,high:data.budget ? numberOrNull(data.budget.high) : null,kind:'estimate',basis:data.budget && data.budget.basis ? String(data.budget.basis) : '',includes:data.budget ? textArray(data.budget.includes) : [],excludes:data.budget ? textArray(data.budget.excludes) : []},sources:(Array.isArray(data.sources) ? data.sources : []).map(s => ({sourceId:null,label:String(s.label || 'AI suggestion'),usage:String(s.type || 'AI suggestion'),updatedAt:s.updatedAt ? String(s.updatedAt) : null,appliesTo:s.appliesTo ? String(s.appliesTo) : null})),verificationNotes:[String(data.disclaimer || t('plan.disclaimer')),t('plan.noVisaDecision')]};
+}
+function acceptStructuredItinerary(raw) {
+  try {
+    const next = normalizeItinerary(raw);
+    trip.current = next;
+    trip.dirty = true;
+    trip.error = '';
+    trip.storageError = '';
+    renderItinerary();
+    setPlannerView('itinerary');
+    toast(t('plan.ready'));
+    setTimeout(() => { const el = $('itinerary-title-input'); if (el) el.focus(); },80);
+    return true;
+  } catch (e) {
+    trip.error = t('plan.parseError');
+    renderItinerary();
+    setPlannerView('itinerary');
+    const panel = $('itinerary-panel');
+    if (panel) panel.scrollTop = 0;
+    return false;
+  }
+}
+function structuredPrompt() {
+  const b = trip.brief, route = ROUTE_CARDS.find(r => r.id === trip.source.id);
+  const passport = PASSPORTS.find(p => p.id === b.passport);
+  const mustSee = (b.mustSee || []).map(placeById).filter(Boolean);
+  const constraints = {destination:destinationName(b.destinationId),days:Number(b.days),month:b.month ? MONTH_NAMES.en[b.month-1] : 'flexible',travellers:{adults:b.adults,children:b.children},pace:b.pace,interests:b.interests,budget:'USD on-ground estimate, exclude international transport',mustSee:mustSee.map(p => ({name:p.name.en,country:(DEST[p.region] || {}).name ? DEST[p.region].name.en : p.region})),sourceRoute:route ? route.title.en : null};
+  const seed = aiInput.value.trim() || (route ? (LANG === 'zh' ? route.prefillZh : route.prefillEn) : '');
+  return (LANG === 'zh' ? '请生成结构化逐日行程。必须返回恰好 ' + b.days + ' 天的合法 JSON，不要 Markdown。' : 'Generate a structured day-by-day itinerary. Return valid JSON with exactly ' + b.days + ' days and no Markdown.') + '\n'
+    + JSON.stringify(constraints) + '\n' + seed
+    + (mustSee.length ? '\nMust include: ' + mustSee.map(p => p.name.en + ' (' + (DEST[p.region] ? DEST[p.region].name.en : p.region) + ')').join('; ') : '')
+    + (passport ? '\nPassport context: ' + passport.en + '. Do not make an entry-eligibility decision.' : '')
+    + (LANG === 'zh' ? '\n补充假设条件，所有费用为估算。' : '\nList assumptions and mark every cost as an estimate.');
+}
+function renderBrief() {
+  const box = $('trip-brief');
+  if (!box) return;
+  const b = trip.brief, route = ROUTE_CARDS.find(r => r.id === trip.source.id);
+  const mustSee = (b.mustSee || []).map(placeById).filter(Boolean);
+  const valid = b.destinationId && Number(b.days) >= 1 && Number(b.days) <= 30;
+  box.innerHTML = '<div class="brief-summary"><strong>' + escapeHtml(t('plan.brief')) + '</strong><span>' + escapeHtml(destinationName(b.destinationId)) + ' · ' + escapeHtml(t('route.days',{n:b.days})) + ' · ' + escapeHtml(b.month ? MONTH_NAMES[LANG][b.month-1] : t('filter.monthAny')) + '</span><div class="spacer"></div><button class="btn btn--ghost" type="button" id="brief-toggle" aria-expanded="' + trip.briefOpen + '">' + escapeHtml(t(trip.briefOpen ? 'plan.hideBrief' : 'plan.editBrief')) + '</button></div>'
+    + (route ? '<div class="route-source-pill">' + escapeHtml(t('route.from',{route:route.title[LANG]})) + '<button class="btn btn--ghost" type="button" data-view-route="' + route.id + '">' + escapeHtml(t('route.journalLink')) + '</button></div>' : '')
+    + (mustSee.length ? '<div class="route-source-pill place-source-pill"><span>' + escapeHtml(t('plan.mustSee')) + ': ' + escapeHtml(mustSee.map(p => p.name[LANG]).join(' · ')) + '</span><button class="btn btn--ghost" type="button" data-clear-mustsee>' + escapeHtml(t('plan.clearPlace')) + '</button></div>' : '')
+    + (trip.briefOpen ? '<div class="brief-fields"><label>' + escapeHtml(t('plan.destination')) + '<select id="brief-destination">' + destinationOptions(b.destinationId) + '</select></label><label>' + escapeHtml(t('plan.month')) + '<select id="brief-month">' + monthOptions(b.month) + '</select></label><label>' + escapeHtml(t('plan.exactDays')) + '<input id="brief-days" type="number" min="1" max="30" value="' + b.days + '" required></label><label>' + escapeHtml(t('plan.pace')) + '<select id="brief-pace"><option value="relaxed">' + escapeHtml(t('plan.paceRelaxed')) + '</option><option value="balanced">' + escapeHtml(t('plan.paceBalanced')) + '</option><option value="full">' + escapeHtml(t('plan.paceFull')) + '</option></select></label><label>' + escapeHtml(t('plan.adults')) + '<input id="brief-adults" type="number" min="1" max="20" value="' + b.adults + '"></label><label>' + escapeHtml(t('plan.children')) + '<input id="brief-children" type="number" min="0" max="20" value="' + b.children + '"></label><label class="wide">' + escapeHtml(t('plan.passportOptional')) + '<select id="brief-passport">' + passportOptions(b.passport) + '</select></label><fieldset class="wide brief-interests"><legend>' + escapeHtml(t('filter.interest')) + '</legend><div class="filter-chips">' + ['city','heritage','nature','island','mountain','wildlife','polar','food'].map(x => '<button class="filter-chip" type="button" data-brief-interest="' + x + '" aria-pressed="' + b.interests.includes(x) + '">' + escapeHtml(t('filter.interest.' + x)) + '</button>').join('') + '</div></fieldset></div>' : '');
+  const pace = $('brief-pace'); if (pace) pace.value = b.pace;
+  const generate = $('generate-itinerary'), hint = $('generate-hint');
+  if (generate) { generate.disabled = !valid || trip.generating; generate.textContent = t(trip.generating ? 'plan.stop' : 'plan.generateFull'); generate.disabled = trip.generating ? false : !valid; }
+  if (hint) hint.textContent = trip.generating ? t('plan.structuring') : t(valid ? 'plan.readyBrief' : 'plan.missingBrief');
+}
+function setPlannerView(view) {
+  trip.view = view === 'itinerary' ? 'itinerary' : 'chat';
+  modal.classList.toggle('itinerary-view',trip.view === 'itinerary');
+  $('ai-view-chat').setAttribute('aria-selected',String(trip.view === 'chat'));
+  $('ai-view-itinerary').setAttribute('aria-selected',String(trip.view === 'itinerary'));
+  $('ai-view-chat').tabIndex = trip.view === 'chat' ? 0 : -1;
+  $('ai-view-itinerary').tabIndex = trip.view === 'itinerary' ? 0 : -1;
+  $('itinerary-panel').classList.toggle('is-on',trip.view === 'itinerary');
+  $('planner-workspace').classList.toggle('has-itinerary',!!trip.current);
+  if (trip.view === 'chat') focusAiInput(40);
+}
+function itineraryTotals() {
+  if (!trip.current) return {total:0,unpriced:0,currency:'USD'};
+  let total = 0, unpriced = 0, currency = trip.current.budget.currency || 'USD';
+  trip.current.days.forEach(d => {
+    if (numberOrNull(d.budgetEstimate.amount) !== null) total += Number(d.budgetEstimate.amount);
+    d.items.forEach(item => { if (numberOrNull(item.cost.amount) === null) unpriced++; else currency = item.cost.currency || currency; });
+  });
+  return {total,unpriced,currency};
+}
+function field(path,label,value,type) {
+  const tag = type === 'textarea' ? '<textarea data-path="' + path + '" aria-label="' + escapeHtml(label) + '">' + escapeHtml(value == null ? '' : String(value)) + '</textarea>' : '<input data-path="' + path + '" type="' + (type || 'text') + '" aria-label="' + escapeHtml(label) + '" value="' + escapeHtml(value == null ? '' : String(value)) + '"' + (type === 'number' ? ' min="0" step="1"' : '') + '>';
+  return '<label class="day-field"><span>' + escapeHtml(label) + '</span>' + tag + '</label>';
+}
+function itemTypeOptions(value) {
+  return [['sight','plan.typeSight'],['food','plan.typeFood'],['transport','plan.typeTransport'],['stay','plan.typeStay'],['free-time','plan.typeFree'],['note','plan.typeNote']].map(x => '<option value="' + x[0] + '"' + (value === x[0] ? ' selected' : '') + '>' + escapeHtml(t(x[1])) + '</option>').join('');
+}
+function itineraryItemHtml(item,di,ii) {
+  const p = 'days.' + di + '.items.' + ii + '.';
+  return '<div class="itinerary-item" data-item-id="' + item.id + '"><div class="item-fields"><label>' + escapeHtml(t('plan.time')) + '<input data-path="' + p + 'startTime" value="' + escapeHtml(item.startTime || '') + '" aria-label="' + escapeHtml(t('plan.time')) + '"></label><label>' + escapeHtml(t('plan.type')) + '<select data-path="' + p + 'type" aria-label="' + escapeHtml(t('plan.type')) + '">' + itemTypeOptions(item.type) + '</select></label><label>' + escapeHtml(t('plan.activity')) + '<input data-path="' + p + 'title" value="' + escapeHtml(item.title) + '" aria-label="' + escapeHtml(t('plan.activity')) + '"></label><label class="wide">' + escapeHtml(t('plan.location')) + '<input data-path="' + p + 'location" value="' + escapeHtml(item.location || '') + '"></label><label class="wide">' + escapeHtml(t('plan.description')) + '<textarea data-path="' + p + 'description">' + escapeHtml(item.description || '') + '</textarea></label><label>' + escapeHtml(t('plan.mode')) + '<input data-path="' + p + 'transport.mode" value="' + escapeHtml(item.transport.mode || '') + '"></label><label>' + escapeHtml(t('plan.duration')) + '<input data-path="' + p + 'transport.durationMinutes" type="number" min="0" value="' + (item.transport.durationMinutes == null ? '' : item.transport.durationMinutes) + '"></label><label>' + escapeHtml(t('plan.cost')) + '<input data-path="' + p + 'cost.amount" type="number" min="0" value="' + (item.cost.amount == null ? '' : item.cost.amount) + '"></label></div><div class="item-actions"><button class="btn" type="button" data-item-move="up" data-day="' + di + '" data-item="' + ii + '" ' + (ii === 0 ? 'disabled' : '') + '>' + escapeHtml(t('plan.moveUp')) + '</button><button class="btn" type="button" data-item-move="down" data-day="' + di + '" data-item="' + ii + '" ' + (ii === trip.current.days[di].items.length-1 ? 'disabled' : '') + '>' + escapeHtml(t('plan.moveDown')) + '</button><button class="btn btn--ghost" type="button" data-item-delete data-day="' + di + '" data-item="' + ii + '">' + escapeHtml(t('plan.removeStop')) + '</button></div></div>';
+}
+function renderItinerary() {
+  const box = $('itinerary-shell');
+  if (!box) return;
+  $('planner-workspace').classList.toggle('has-itinerary',!!trip.current);
+  const errorBanner = trip.error ? '<div class="persistent-error" id="trip-error-banner" role="alert">' + escapeHtml(trip.error) + '</div>' : '';
+  if (!trip.current) {
+    box.innerHTML = errorBanner + (trip.error ? '<button class="btn" type="button" id="itinerary-retry">' + escapeHtml(t('plan.retry')) + '</button>' : '') + '<div class="itinerary-empty"><h3>' + escapeHtml(t('plan.emptyTitle')) + '</h3><p>' + escapeHtml(trip.error ? t('plan.plain') : t('plan.empty')) + '</p><button class="btn btn--primary" type="button" id="empty-generate">' + escapeHtml(t('plan.generateFull')) + '</button> <button class="btn" type="button" id="empty-open-saved">' + escapeHtml(t('plan.openSaved')) + '</button></div>';
+    $('itinerary-save-state').textContent = '';
+    return;
+  }
+  const it = trip.current, totals = itineraryTotals();
+  const sourceRoute = ROUTE_CARDS.find(r => r.id === it.source.id);
+  box.innerHTML = errorBanner + (trip.storageError ? '<div class="persistent-error" role="alert">' + escapeHtml(trip.storageError) + '</div>' : '')
+    + '<div class="itinerary-title-row"><div><span class="editorial-label">' + escapeHtml(t('plan.aiGenerated')) + '</span><input class="itinerary-name" id="itinerary-title-input" data-path="title" value="' + escapeHtml(it.title) + '" aria-label="' + escapeHtml(t('plan.titleField')) + '"><p>' + escapeHtml(destinationName(it.brief.destinationIds[0])) + ' · ' + escapeHtml(t('route.days',{n:it.days.length})) + ' · ' + escapeHtml(t('plan.generatedAt',{time:new Date(it.generatedAt).toLocaleString(LANG === 'zh' ? 'zh-CN' : 'en-GB')})) + (sourceRoute ? ' · ' + escapeHtml(t('route.from',{route:sourceRoute.title[LANG]})) : '') + '</p></div></div>'
+    + '<div class="itinerary-actions"><button class="btn btn--primary" type="button" id="itinerary-save">' + escapeHtml(t('plan.save')) + '</button><button class="btn itinerary-secondary' + (trip.more ? ' is-visible' : '') + '" type="button" id="itinerary-share">' + escapeHtml(t('plan.share')) + '</button><button class="btn itinerary-secondary' + (trip.more ? ' is-visible' : '') + '" type="button" id="itinerary-copy">' + escapeHtml(t('plan.copy')) + '</button><button class="btn itinerary-secondary' + (trip.more ? ' is-visible' : '') + '" type="button" id="itinerary-export">' + escapeHtml(t('plan.export')) + '</button><button class="btn itinerary-secondary' + (trip.more ? ' is-visible' : '') + '" type="button" id="itinerary-open-saved">' + escapeHtml(t('plan.openSaved')) + '</button><button class="btn btn--ghost itinerary-secondary' + (trip.more ? ' is-visible' : '') + '" type="button" id="itinerary-start-over">' + escapeHtml(t('plan.startOver')) + '</button><button class="btn itinerary-more" type="button" id="itinerary-more" aria-expanded="' + trip.more + '">' + escapeHtml(t('plan.more')) + '</button></div>'
+    + '<p class="source-line">' + escapeHtml(t('plan.localOnly')) + ' ' + escapeHtml(t('plan.shareNote')) + '</p>'
+    + field('summary',t('plan.summary'),it.summary,'textarea')
+    + '<div class="day-fields"><label class="day-field day-field--wide"><span>' + escapeHtml(t('plan.why')) + '</span><textarea data-path="rationale">' + escapeHtml(it.rationale.join('\n')) + '</textarea></label><label class="day-field day-field--wide"><span>' + escapeHtml(t('plan.assumptions')) + '</span><textarea data-path="assumptions">' + escapeHtml(it.assumptions.join('\n')) + '</textarea></label></div>'
+    + '<h4>' + escapeHtml(t('plan.dayByDay')) + '</h4>' + it.days.map((d,di) => '<details class="itinerary-day" open><summary><span class="day-number">' + String(di+1).padStart(2,'0') + '</span><span class="day-summary-text"><b>' + escapeHtml(d.title) + '</b><span>' + escapeHtml(d.base || '—') + ' · ' + (d.budgetEstimate.amount == null ? '—' : formatUsd(d.budgetEstimate.amount)) + ' ' + escapeHtml(t('plan.estimate')) + '</span></span></summary><div class="day-fields">' + field('days.' + di + '.title',t('plan.theme'),d.title) + field('days.' + di + '.base',t('plan.base'),d.base) + field('days.' + di + '.budgetEstimate.amount',t('plan.dayBudget') + ' · ' + t('plan.estimate'),d.budgetEstimate.amount,'number') + field('days.' + di + '.backup',t('plan.backup'),d.backup,'textarea') + '<div class="day-field--wide item-list">' + d.items.map((item,ii) => itineraryItemHtml(item,di,ii)).join('') + '</div><div class="day-field--wide item-actions"><button class="btn" type="button" data-item-add="sight" data-day="' + di + '">' + escapeHtml(t('plan.addActivity')) + '</button><button class="btn" type="button" data-item-add="note" data-day="' + di + '">' + escapeHtml(t('plan.addNote')) + '</button><button class="btn btn--ghost" type="button" data-day-delete="' + di + '">' + escapeHtml(t('plan.deleteDay')) + '</button></div></div></details>').join('')
+    + '<div class="itinerary-add"><p>' + escapeHtml(t('plan.disclaimer')) + '</p><button class="btn" type="button" id="itinerary-add-day">' + escapeHtml(t('plan.addDay')) + '</button></div>'
+    + '<h4>' + escapeHtml(t('plan.beforeGo')) + '</h4><div class="item-list">' + (it.checklist.length ? it.checklist.map((c,i) => '<div class="itinerary-item"><input data-path="checklist.' + i + '.title" value="' + escapeHtml(c.title) + '" aria-label="' + escapeHtml(t('plan.beforeGo')) + '"></div>').join('') : '<p class="source-line">—</p>') + '</div>'
+    + '<h4>' + escapeHtml(t('plan.tripBudget')) + ' ' + estimateBadge() + '</h4><div class="day-fields">' + field('budget.low',LANG === 'zh' ? '预算低值' : 'Budget low',it.budget.low,'number') + field('budget.high',LANG === 'zh' ? '预算高值' : 'Budget high',it.budget.high,'number') + '</div><p><strong id="computed-total">' + escapeHtml(totals.currency) + ' ' + totals.total.toLocaleString() + '</strong> · ' + escapeHtml(t('plan.total')) + ' ' + estimateBadge() + ' <span id="unpriced-count">' + escapeHtml(t('plan.unpriced',{n:totals.unpriced})) + '</span></p><p class="source-line">' + escapeHtml(it.budget.basis || t('plan.budgetPerDay')) + ' ' + escapeHtml(it.budget.excludes.join(' · ')) + '</p>'
+    + '<h4>' + escapeHtml(t('plan.sourcesVerify')) + '</h4><ul>' + it.sources.map(s => '<li>' + escapeHtml(s.label) + ' · ' + escapeHtml(t('plan.aiGenerated')) + (s.updatedAt ? ' · ' + escapeHtml(s.updatedAt) : '') + '</li>').join('') + '</ul><p class="source-line">' + escapeHtml(it.verificationNotes.join(' ')) + '</p>' + sourceMeta([DEST_INFO[it.brief.destinationIds[0]].visa,'budget_editorial'],'itinerary:' + it.id);
+  $('itinerary-save-state').textContent = trip.dirty ? t('plan.notSaved') : t('plan.saved') + ' · ' + new Date(it.updatedAt).toLocaleTimeString(LANG === 'zh' ? 'zh-CN' : 'en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+function setObjectPath(obj,path,value) {
+  const parts = path.split('.');
+  let node = obj;
+  for (let i=0;i<parts.length-1;i++) node = node[parts[i]];
+  node[parts[parts.length-1]] = value;
+}
+function markTripDirty() {
+  if (!trip.current) return;
+  trip.dirty = true;
+  trip.current.status = 'draft';
+  trip.current.updatedAt = new Date().toISOString();
+  $('itinerary-save-state').textContent = t('plan.notSaved');
+}
+function updateTripInput(target) {
+  if (!trip.current || !target.dataset.path) return;
+  let value = target.value;
+  if (target.type === 'number') value = value === '' ? null : numberOrNull(value);
+  if (target.dataset.path === 'rationale' || target.dataset.path === 'assumptions') value = value.split('\n');
+  setObjectPath(trip.current,target.dataset.path,value);
+  if (/cost\.amount$/.test(target.dataset.path)) {
+    const parts = target.dataset.path.split('.'), day = trip.current.days[Number(parts[1])];
+    const costs = day.items.map(item => numberOrNull(item.cost.amount)).filter(n => n !== null);
+    if (costs.length) day.budgetEstimate.amount = costs.reduce((a,b) => a+b,0);
+  }
+  markTripDirty();
+  const totals = itineraryTotals(), total = $('computed-total'), unpriced = $('unpriced-count');
+  if (total) total.textContent = totals.currency + ' ' + totals.total.toLocaleString();
+  if (unpriced) unpriced.textContent = t('plan.unpriced',{n:totals.unpriced});
+}
+function newItineraryItem(type) {
+  return {id:localId('item'),startTime:null,endTime:null,type:type || 'sight',title:type === 'note' ? t('plan.typeNote') : '',location:null,description:null,transport:{mode:null,durationMinutes:null,details:null},cost:{amount:null,currency:'USD',kind:'estimate'},reservation:{required:false,note:null,sourceId:null}};
+}
+function readSavedItineraries() {
+  try { const value = JSON.parse(localStorage.getItem(ITINERARY_STORE) || '[]'); return Array.isArray(value) ? value.filter(x => x && x.id && x.title && Array.isArray(x.days) && x.brief && Array.isArray(x.brief.destinationIds) && x.brief.destinationIds.length && x.brief.travellers) : []; } catch (e) { return []; }
+}
+function serializableItinerary() {
+  const copy = cloneJson(trip.current);
+  if (copy.brief) delete copy.brief.passport;
+  copy.status = 'saved';
+  return copy;
+}
+function saveItinerary() {
+  if (!trip.current) return false;
+  try {
+    trip.current.updatedAt = new Date().toISOString();
+    const docs = readSavedItineraries(), saved = serializableItinerary(), index = docs.findIndex(d => d.id === saved.id);
+    if (index >= 0) docs[index] = saved; else docs.push(saved);
+    localStorage.setItem(ITINERARY_STORE,JSON.stringify(docs));
+    trip.current.status = 'saved'; trip.dirty = false; trip.storageError = '';
+    renderItinerary();
+    toast(t('plan.saved'));
+    return true;
+  } catch (e) {
+    trip.storageError = t('plan.saveError');
+    renderItinerary();
+    return false;
+  }
+}
+function loadItinerary(id) {
+  abortStream();
+  const doc = readSavedItineraries().find(d => d.id === id);
+  if (!doc) return;
+  trip.current = cloneJson(doc);
+  trip.current.status = 'saved';
+  trip.source = {type:trip.current.source ? trip.current.source.type : 'chat',id:trip.current.source ? trip.current.source.id : null};
+  const b = trip.current.brief;
+  trip.brief = {destinationId:b.destinationIds[0],days:b.days,month:b.month,adults:b.travellers.adults,children:b.travellers.children,pace:b.pace,interests:[...(b.interests || [])],passport:'',mustSee:[...(b.mustSee || [])]};
+  aiContextId = b.destinationIds[0];
+  trip.dirty = false; trip.error = ''; trip.storageError = '';
+  renderContext(); renderBrief(); renderItinerary(); setPlannerView('itinerary');
+}
+function renderItineraryManager() {
+  const box = $('itinerary-manager-body'), docs = readSavedItineraries().sort((a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  box.innerHTML = '<p class="source-line">' + escapeHtml(t('plan.localOnly')) + '</p>' + (docs.length ? docs.map(d => '<article class="saved-trip"><div><h4>' + escapeHtml(d.title) + '</h4><p>' + escapeHtml(destinationName(d.brief.destinationIds[0])) + ' · ' + escapeHtml(t('route.days',{n:d.days.length})) + ' · ' + escapeHtml(new Date(d.updatedAt).toLocaleString(LANG === 'zh' ? 'zh-CN' : 'en-GB')) + '</p></div><input value="' + escapeHtml(d.title) + '" data-rename-input="' + d.id + '" aria-label="' + escapeHtml(t('plan.rename')) + '"><div class="saved-actions"><button class="btn btn--primary" type="button" data-open-trip="' + d.id + '">' + escapeHtml(t('plan.open')) + '</button><button class="btn" type="button" data-rename-trip="' + d.id + '">' + escapeHtml(t('plan.rename')) + '</button><button class="btn btn--ghost" type="button" data-delete-trip="' + d.id + '">' + escapeHtml(t('plan.delete')) + '</button></div></article>').join('') : '<div class="empty-state"><p>' + escapeHtml(t('plan.noSaved')) + '</p></div>');
+}
+function openItineraryManager() { renderItineraryManager(); $('itinerary-manager').showModal(); }
+function requestUnsaved(action) {
+  if (!trip.dirty) { action(); return; }
+  if ($('unsaved-dialog').open) return;
+  trip.pendingUnsaved = action;
+  $('unsaved-dialog').showModal();
+}
+async function copyTextReliable(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    const area = document.createElement('textarea');
+    area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
+    document.body.append(area); area.select();
+    const ok = document.execCommand('copy'); area.remove(); return ok;
+  } catch (e) { return false; }
+}
+function itineraryMarkdown(options) {
+  const it = trip.current;
+  if (!it) return '';
+  const opts = Object.assign({budget:true,notes:true,dates:true},options || {});
+  const lines = ['# ' + it.title,'',destinationName(it.brief.destinationIds[0]) + ' · ' + t('route.days',{n:it.days.length}) + (opts.dates && it.brief.month ? ' · ' + MONTH_NAMES.en[it.brief.month-1] : ''),'',it.summary,'',t('plan.aiGenerated'),''];
+  if (opts.notes && it.rationale.length) lines.push('## ' + t('plan.why'),...it.rationale.map(x => '- ' + x),'');
+  if (opts.notes && it.assumptions.length) lines.push('## ' + t('plan.assumptions'),...it.assumptions.map(x => '- ' + x),'');
+  it.days.forEach(d => {
+    lines.push('## ' + t('plan.day',{n:d.day}) + ' · ' + d.title,(d.base || '') + (opts.dates && d.date ? ' · ' + d.date : ''));
+    d.items.forEach(item => { const bits = [item.startTime,item.title,item.location,item.description].filter(Boolean); let line = '- ' + bits.join(' · '); if (item.transport.mode) line += ' · ' + [item.transport.mode,item.transport.durationMinutes == null ? null : item.transport.durationMinutes + ' min'].filter(Boolean).join(' '); if (opts.budget && item.cost.amount != null) line += ' · ' + item.cost.currency + ' ' + item.cost.amount + ' (' + t('plan.estimate') + ')'; lines.push(line); });
+    if (opts.budget && d.budgetEstimate.amount != null) lines.push(t('plan.dayBudget') + ': ' + d.budgetEstimate.currency + ' ' + d.budgetEstimate.amount + ' (' + t('plan.estimate') + ')');
+    if (opts.notes && d.backup) lines.push(t('plan.backup') + ': ' + d.backup);
+    lines.push('');
+  });
+  if (opts.notes && it.checklist.length) lines.push('## ' + t('plan.beforeGo'),...it.checklist.map(x => '- ' + x.title),'');
+  if (opts.budget) { const totals = itineraryTotals(); lines.push('## ' + t('plan.tripBudget'),totals.currency + ' ' + totals.total + ' · ' + t('plan.estimate'),t('plan.unpriced',{n:totals.unpriced}),''); }
+  lines.push('## ' + t('plan.sourcesVerify'),...it.verificationNotes.map(x => '- ' + x),'- ' + t('source.updated',{date:'2026-11'}));
+  return lines.join('\n');
+}
+async function shareItinerary() {
+  const options = {budget:$('share-budget').checked,notes:$('share-notes').checked,dates:$('share-dates').checked};
+  const text = itineraryMarkdown(options);
+  $('share-dialog').close();
+  if (navigator.share) {
+    try { await navigator.share({title:trip.current.title,text}); toast(t('plan.shared')); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  if (await copyTextReliable(text)) toast(t('plan.shareFallback')); else { trip.storageError = t('plan.copyError'); renderItinerary(); }
+}
+function openShareOptions() { if (trip.current) $('share-dialog').showModal(); }
+function printItinerary() {
+  const it = trip.current;
+  if (!it) return;
+  const totals = itineraryTotals();
+  $('itinerary-print').innerHTML = '<h1>TerraPortal · ' + escapeHtml(it.title) + '</h1><p class="print-meta">' + escapeHtml(destinationName(it.brief.destinationIds[0])) + ' · ' + escapeHtml(t('route.days',{n:it.days.length})) + ' · ' + escapeHtml(t('plan.generatedAt',{time:new Date(it.generatedAt).toLocaleString()})) + '<br>' + escapeHtml(t('plan.aiGenerated')) + ' · ' + escapeHtml(t('plan.estimate')) + '</p><p>' + escapeHtml(it.summary) + '</p><h2>' + escapeHtml(t('plan.why')) + '</h2><ul>' + it.rationale.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul><h2>' + escapeHtml(t('plan.assumptions')) + '</h2><ul>' + it.assumptions.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>'
+    + it.days.map(d => '<section class="print-day"><h2>' + escapeHtml(t('plan.day',{n:d.day})) + ' · ' + escapeHtml(d.title) + '</h2><p>' + escapeHtml(d.base || '') + '</p><ul>' + d.items.map(item => '<li><strong>' + escapeHtml([item.startTime,item.title].filter(Boolean).join(' · ')) + '</strong><br>' + escapeHtml([item.location,item.description].filter(Boolean).join(' · ')) + (item.transport.mode ? '<br>' + escapeHtml([item.transport.mode,item.transport.durationMinutes == null ? null : item.transport.durationMinutes + ' min'].filter(Boolean).join(' · ')) : '') + (item.cost.amount != null ? '<br>' + escapeHtml(item.cost.currency + ' ' + item.cost.amount + ' · ' + t('plan.estimate')) : '') + '</li>').join('') + '</ul><p>' + escapeHtml(t('plan.dayBudget')) + ': ' + escapeHtml(d.budgetEstimate.currency + ' ' + (d.budgetEstimate.amount == null ? '—' : d.budgetEstimate.amount)) + ' · ' + escapeHtml(t('plan.estimate')) + '</p>' + (d.backup ? '<p>' + escapeHtml(t('plan.backup')) + ': ' + escapeHtml(d.backup) + '</p>' : '') + '</section>').join('')
+    + '<h2>' + escapeHtml(t('plan.beforeGo')) + '</h2><ul>' + it.checklist.map(x => '<li>' + escapeHtml(x.title) + '</li>').join('') + '</ul><h2>' + escapeHtml(t('plan.tripBudget')) + '</h2><p>' + escapeHtml(totals.currency + ' ' + totals.total + ' · ' + t('plan.estimate') + ' · ' + t('plan.unpriced',{n:totals.unpriced})) + '</p><h2>' + escapeHtml(t('plan.sourcesVerify')) + '</h2><ul>' + it.verificationNotes.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '<li>' + escapeHtml(t('source.updated',{date:'2026-11'})) + '</li></ul>';
+  document.body.classList.add('print-itinerary');
+  window.print();
+  setTimeout(() => document.body.classList.remove('print-itinerary'),500);
+}
+function generateStructuredItinerary() {
+  if (trip.generating) { abortStream(); return; }
+  if (chat.streaming) { toast(t('ai.streaming')); return; }
+  const valid = trip.brief.destinationId && Number(trip.brief.days) >= 1 && Number(trip.brief.days) <= 30;
+  if (!valid) { trip.briefOpen = true; renderBrief(); return; }
+  if (!AI.key) { toast(t('ai.err.key')); openConfig(true); return; }
+  requestUnsaved(() => {
+    trip.error = ''; trip.generating = true;
+    renderBrief(); renderItinerary();
+    send(structuredPrompt(),true);
+  });
+}
+
+/* ==========================================================================
    H. WIRING + BOOT
    ========================================================================== */
+function openDestinationPlanner(id,placeId) {
+  abortStream();
+  if (!DEST[id]) return;
+  const filters = DEST_FILTERS[id];
+  const defaults = {weekend:3,week:7,twoWeeks:10,long:15};
+  const place = placeId ? placeById(placeId) : null;
+  trip.brief.destinationId = id;
+  trip.brief.days = Number(decisionState.exactDays) || defaults[filters ? filters.days[0] : 'week'] || 7;
+  trip.brief.month = decisionState.month || null;
+  trip.brief.interests = [...decisionState.interests];
+  trip.brief.mustSee = place ? [place.id] : [];
+  trip.source = place ? {type:'place',id:place.id} : {type:'plan',id:id};
+  trip.briefOpen = true;
+  closeSheet(); openAi(undefined,id); renderBrief();
+}
+function clearDecisionFilters() {
+  decisionState.month = null; decisionState.budget = ''; decisionState.days = ''; decisionState.exactDays = '';
+  decisionState.interests.clear(); decisionState.companions.clear(); decisionState.showCompare = false;
+  renderPlan();
+}
+function updateBriefControl(target) {
+  const map = {'brief-destination':'destinationId','brief-month':'month','brief-days':'days','brief-pace':'pace','brief-adults':'adults','brief-children':'children','brief-passport':'passport'};
+  const key = map[target.id];
+  if (!key) return;
+  trip.brief[key] = ['month','days','adults','children'].includes(key) ? (target.value === '' ? (key === 'month' ? null : '') : Number(target.value)) : target.value;
+  if (key === 'destinationId') { trip.source = {type:'chat',id:null}; aiContextId = target.value; renderContext(); }
+  renderBrief();
+}
+function startTripOver() {
+  abortStream();
+  trip.current = null; trip.dirty = false; trip.error = ''; trip.storageError = ''; trip.source = {type:'chat',id:null};
+  aiInput.value = ''; autoGrow(); seedChat(); renderItinerary(); setPlannerView('chat'); renderBrief();
+}
+function wireUpgrade() {
+  const studio = $('decision-studio');
+  studio.addEventListener('submit',e => e.preventDefault());
+  studio.addEventListener('change',e => {
+    const el = e.target;
+    if (el.dataset.decision) {
+      const key = el.dataset.decision;
+      decisionState[key] = key === 'month' ? (el.value ? Number(el.value) : null) : el.value;
+      renderPlan(key === 'exactDays' ? '#filter-exact-days' : null);
+    } else if (el.id === 'filter-sort') { decisionState.sort = el.value; renderPlan(); }
+    else if (el.id === 'compare-diff') { decisionState.onlyDiff = el.checked; renderPlan(); }
+    else if (el.id === 'source-destination') { sourceState.destination = el.value; renderPlan('#source-destination'); }
+    else if (el.id === 'source-passport') { sourceState.passport = el.value; renderPlan('#source-passport'); }
+    else if (el.id === 'place-region') { placeState.region = el.value; placeState.limit = 36; refreshPlaces(); }
+  });
+  studio.addEventListener('input',e => {
+    if (e.target.id === 'place-search') { placeState.q = e.target.value; placeState.limit = 36; refreshPlaces(); }
+  });
+  studio.addEventListener('click',async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.planView) {
+      planState.view = b.dataset.planView === 'places' ? 'places' : 'destinations';
+      renderPlan(planState.view === 'places' ? '#place-search' : null);
+    } else if (b.hasAttribute('data-place-cat')) {
+      placeState.cat = b.dataset.placeCat || ''; placeState.limit = 36; refreshPlaces();
+    } else if (b.hasAttribute('data-places-reset')) resetPlaceFilters();
+    else if (b.id === 'places-more') { placeState.limit += 36; refreshPlaces(); }
+    else if (b.dataset.placePlan) { const p = placeById(b.dataset.placePlan); if (p) openDestinationPlanner(p.region,p.id); }
+    else if (b.dataset.placeExplore) { closeSheet(); travel(b.dataset.placeExplore); }
+    else if (b.dataset.filterKind) {
+      const set = decisionState[b.dataset.filterKind], value = b.dataset.filterValue;
+      if (set.has(value)) set.delete(value); else set.add(value);
+      renderPlan('[data-filter-kind="' + b.dataset.filterKind + '"][data-filter-value="' + value + '"]');
+    } else if (b.dataset.compareDest) {
+      const id = b.dataset.compareDest;
+      if (decisionState.compare.has(id)) decisionState.compare.delete(id);
+      else if (decisionState.compare.size < 3) decisionState.compare.add(id);
+      else { toast(t('compare.full')); return; }
+      if (decisionState.compare.size < 2) decisionState.showCompare = false;
+      renderPlan();
+    } else if (b.dataset.clearFilter) {
+      const value = b.dataset.clearFilter;
+      if (value.startsWith('interest:')) decisionState.interests.delete(value.split(':')[1]);
+      else if (value.startsWith('companion:')) decisionState.companions.delete(value.split(':')[1]);
+      else decisionState[value] = value === 'month' ? null : '';
+      renderPlan();
+    } else if (b.dataset.exploreDest) { closeSheet(); travel(b.dataset.exploreDest); }
+    else if (b.dataset.planDest) openDestinationPlanner(b.dataset.planDest);
+    else if (b.id === 'filter-reset' || b.id === 'clear-filters') clearDecisionFilters();
+    else if (b.id === 'relax-month') { decisionState.month = null; renderPlan(); }
+    else if (b.id === 'compare-clear') { decisionState.compare.clear(); decisionState.showCompare = false; renderPlan(); }
+    else if (b.id === 'compare-open') { decisionState.showCompare = !decisionState.showCompare; renderPlan(); }
+  });
+  document.querySelector('[data-pane="journal"]').addEventListener('click',e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.journalView) { journalState.view = b.dataset.journalView; journalState.selected = journalState.view === 'cases' ? EDITORIAL_CASES[0].routeId : ROUTE_CARDS[0].id; renderRoutesAndCases(); }
+    else if (b.dataset.routeId) { journalState.selected = b.dataset.routeId; renderRoutesAndCases(); }
+    else if (b.dataset.caseId) { journalState.selected = b.dataset.caseId; renderRoutesAndCases(); }
+    else if (b.dataset.routePlan) openRoutePlanner(b.dataset.routePlan,b.dataset.sourceType);
+  });
+  document.addEventListener('click',async e => {
+    const copy = e.target.closest('[data-copy-ref]');
+    if (copy) {
+      const ok = await copyTextReliable(copy.dataset.copyRef + ' · ' + document.title);
+      toast(t(ok ? 'source.copiedRef' : 'plan.copyError'));
+    }
+    const viewRoute = e.target.closest('[data-view-route]');
+    if (viewRoute) requestUnsaved(() => {
+      performCloseAi(); journalState.view = 'routes'; journalState.selected = viewRoute.dataset.viewRoute;
+      openSheet('journal');
+    });
+    const close = e.target.closest('[data-dialog-close]');
+    if (close) { const dialog = close.closest('dialog'); if (dialog) dialog.close(); }
+  });
+  $('trip-brief').addEventListener('click',e => {
+    if (e.target.closest('#brief-toggle')) { trip.briefOpen = !trip.briefOpen; renderBrief(); }
+    if (e.target.closest('[data-clear-mustsee]')) { trip.brief.mustSee = []; renderBrief(); }
+    const interest = e.target.closest('[data-brief-interest]');
+    if (interest) {
+      const value = interest.dataset.briefInterest, index = trip.brief.interests.indexOf(value);
+      if (index >= 0) trip.brief.interests.splice(index,1); else trip.brief.interests.push(value);
+      renderBrief();
+    }
+  });
+  $('trip-brief').addEventListener('change',e => updateBriefControl(e.target));
+  $('generate-itinerary').addEventListener('click',generateStructuredItinerary);
+  $('ai-view-chat').addEventListener('click',() => setPlannerView('chat'));
+  $('ai-view-itinerary').addEventListener('click',() => setPlannerView('itinerary'));
+  document.querySelector('.ai-modebar').addEventListener('keydown',e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    if (!e.target.matches('.ai-mode')) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? 'chat' : e.key === 'End' ? 'itinerary' : (trip.view === 'chat' ? 'itinerary' : 'chat');
+    setPlannerView(next); $('ai-view-' + next).focus();
+  });
+  $('itinerary-shell').addEventListener('input',e => updateTripInput(e.target));
+  $('itinerary-shell').addEventListener('change',e => updateTripInput(e.target));
+  $('itinerary-shell').addEventListener('click',async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'itinerary-save') saveItinerary();
+    else if (b.id === 'itinerary-share') openShareOptions();
+    else if (b.id === 'itinerary-copy') { const ok = await copyTextReliable(itineraryMarkdown()); toast(t(ok ? 'plan.copied' : 'plan.copyError')); }
+    else if (b.id === 'itinerary-export') printItinerary();
+    else if (b.id === 'itinerary-open-saved' || b.id === 'empty-open-saved') openItineraryManager();
+    else if (b.id === 'itinerary-start-over') requestUnsaved(startTripOver);
+    else if (b.id === 'itinerary-more') { trip.more = !trip.more; renderItinerary(); }
+    else if (b.id === 'empty-generate' || b.id === 'itinerary-retry') generateStructuredItinerary();
+    else if (b.id === 'itinerary-add-day' && trip.current) {
+      if (trip.current.days.length >= 30) return;
+      trip.current.days.push({day:trip.current.days.length+1,date:null,title:t('plan.day',{n:trip.current.days.length+1}),base:'',rationale:'',backup:'',budgetEstimate:{amount:null,currency:'USD',kind:'estimate'},items:[newItineraryItem('sight')]});
+      trip.brief.days = trip.current.days.length; markTripDirty(); renderItinerary(); renderBrief();
+    } else if (b.dataset.dayDelete !== undefined && trip.current) {
+      if (!confirm(t('plan.deleteConfirm'))) return;
+      trip.current.days.splice(Number(b.dataset.dayDelete),1);
+      trip.current.days.forEach((d,i) => d.day = i+1); trip.brief.days = trip.current.days.length;
+      markTripDirty(); renderItinerary(); renderBrief();
+    } else if (b.dataset.itemAdd && trip.current) {
+      trip.current.days[Number(b.dataset.day)].items.push(newItineraryItem(b.dataset.itemAdd)); markTripDirty(); renderItinerary();
+    } else if (b.dataset.itemMove && trip.current) {
+      const di = Number(b.dataset.day), ii = Number(b.dataset.item), items = trip.current.days[di].items, next = b.dataset.itemMove === 'up' ? ii-1 : ii+1;
+      if (next >= 0 && next < items.length) { const temp = items[ii]; items[ii] = items[next]; items[next] = temp; markTripDirty(); renderItinerary(); }
+    } else if (b.hasAttribute('data-item-delete') && trip.current) {
+      trip.current.days[Number(b.dataset.day)].items.splice(Number(b.dataset.item),1); markTripDirty(); renderItinerary();
+    }
+  });
+  $('itinerary-manager-body').addEventListener('click',e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.openTrip) {
+      const id = b.dataset.openTrip; $('itinerary-manager').close(); requestUnsaved(() => loadItinerary(id));
+    } else if (b.dataset.renameTrip) {
+      const id = b.dataset.renameTrip, input = $('itinerary-manager-body').querySelector('[data-rename-input="' + id + '"]');
+      try {
+        const docs = readSavedItineraries(), doc = docs.find(d => d.id === id);
+        if (!doc || !input || !input.value.trim()) return;
+        doc.title = input.value.trim(); doc.updatedAt = new Date().toISOString();
+        localStorage.setItem(ITINERARY_STORE,JSON.stringify(docs));
+        if (trip.current && trip.current.id === id) { trip.current.title = doc.title; trip.current.updatedAt = doc.updatedAt; trip.dirty = false; renderItinerary(); }
+        renderItineraryManager(); toast(t('plan.saved'));
+      } catch (err) { toast(t('plan.saveError')); }
+    } else if (b.dataset.deleteTrip) {
+      if (!confirm(t('plan.deleteDocument'))) return;
+      try {
+        const id = b.dataset.deleteTrip, docs = readSavedItineraries().filter(d => d.id !== id);
+        localStorage.setItem(ITINERARY_STORE,JSON.stringify(docs));
+        if (trip.current && trip.current.id === id) { trip.current.status = 'draft'; trip.dirty = true; renderItinerary(); }
+        renderItineraryManager();
+      } catch (err) { toast(t('plan.saveError')); }
+    }
+  });
+  $('unsaved-save').addEventListener('click',() => {
+    if (saveItinerary()) { $('unsaved-dialog').close(); const action = trip.pendingUnsaved; trip.pendingUnsaved = null; if (action) action(); }
+  });
+  $('unsaved-discard').addEventListener('click',() => {
+    $('unsaved-dialog').close(); trip.dirty = false; const action = trip.pendingUnsaved; trip.pendingUnsaved = null; if (action) action();
+  });
+  $('unsaved-cancel').addEventListener('click',() => { trip.pendingUnsaved = null; $('unsaved-dialog').close(); });
+  $('unsaved-dialog').addEventListener('cancel',() => { trip.pendingUnsaved = null; });
+  $('share-now').addEventListener('click',shareItinerary);
+  $('share-copy').addEventListener('click',async () => {
+    const text = itineraryMarkdown({budget:$('share-budget').checked,notes:$('share-notes').checked,dates:$('share-dates').checked});
+    const ok = await copyTextReliable(text); $('share-dialog').close(); toast(t(ok ? 'plan.copied' : 'plan.copyError'));
+  });
+}
 function wireEvents() {
   wireSheet();
+  wireUpgrade();
+  $('info-close').addEventListener('click', hideInfo);
 
   // pointer: tilt + cursor
   window.addEventListener('pointermove', e => {
@@ -16114,6 +17615,7 @@ function wireEvents() {
 
   // modal keyboard behaviour
   document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape' && transitionLayer.classList.contains('is-open')) { closeAi(); return; }
     if (e.key === 'Tab' && transitionLayer.classList.contains('is-open')) {
       const list = modalFocusables();
